@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 
-// อ้างอิงโครงสร้างข้อมูลจากตาราง products_tb
 export interface Product {
   id: string;
   title: string;
@@ -17,39 +16,58 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (
-    <Link href={`/products/${product.id}`}>
-      <div className="bg-white/80 backdrop-blur-md rounded-3xl overflow-hidden shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(99,102,241,0.2)] hover:-translate-y-2 transition-all duration-500 group cursor-pointer h-full flex flex-col border border-slate-100 relative">
-        {/* รูปภาพสินค้า */}
-        <div className="relative h-56 w-full overflow-hidden bg-slate-50">
-          <Image 
-            src={product.image} 
+    <Link href={`/products/${product.id}`} className="block h-full">
+      <article className="glass-card rounded-4xl overflow-hidden hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-14px_rgba(124,58,237,0.28)] transition-all duration-300 group cursor-pointer h-full flex flex-col p-3">
+        {/* รูปภาพสินค้าในกรอบกระจกโค้งมน */}
+        <div className="relative h-52 w-full overflow-hidden rounded-3xl bg-white/60 border border-white/70">
+          <Image
+            src={product.image}
             alt={product.title}
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" 
-            className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out" 
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
           />
-          <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div className="absolute inset-0 bg-linear-to-t from-slate-900/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+          {/* ป้ายหมวดหมู่ลอยบนรูป */}
+          <span
+            className="absolute top-3 left-3 glass-pill px-3 py-1 rounded-full text-[11px] font-semibold text-slate-800 max-w-[85%] truncate"
+            title={product.category}
+          >
+            🏷️ {product.category}
+          </span>
         </div>
-        
+
         {/* ข้อมูลสินค้า */}
-        <div className="p-6 flex flex-col grow bg-white">
-          <h3 className="font-bold text-slate-800 line-clamp-2 mb-3 group-hover:text-indigo-600 transition-colors text-lg" title={product.title}>
+        <div className="px-3 pt-4 pb-2 flex flex-col grow">
+          <h3
+            className="font-bold text-slate-900 line-clamp-2 mb-2 group-hover:text-violet-700 transition-colors text-base sm:text-lg leading-snug"
+            title={product.title}
+          >
             {product.title}
           </h3>
-          <p className="text-2xl font-black text-transparent bg-clip-text bg-linear-to-r from-indigo-600 to-purple-600 mb-5 mt-auto">
-            ฿{product.price.toLocaleString()}
-          </p>
-          
-          <div className="flex flex-col gap-2.5 text-xs font-medium">
-            <span className="flex items-center gap-2 truncate text-indigo-700 bg-indigo-50/80 px-3 py-1.5 rounded-lg w-fit" title={product.category}>
-              <span className="text-sm">🏷️</span> {product.category}
-            </span>
-            <span className="flex items-center gap-2 truncate text-slate-600 bg-slate-50 px-3 py-1.5 rounded-lg w-fit" title={product.location}>
-              <span className="text-sm">📍</span> {product.location}
-            </span>
+
+          <div className="mt-auto pt-3 space-y-3">
+            <div className="flex items-baseline justify-between gap-2">
+              <p className="text-2xl font-extrabold bg-linear-to-r from-violet-700 via-indigo-600 to-teal-600 bg-clip-text text-transparent">
+                {product.price === 0
+                  ? "ส่งต่อฟรี"
+                  : `฿${product.price.toLocaleString("th-TH")}`}
+              </p>
+              <span className="w-8 h-8 rounded-full glass-btn-soft flex items-center justify-center text-violet-600 text-sm font-bold group-hover:scale-110 transition-transform">
+                →
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1.5 text-xs font-medium text-slate-600 glass-pill px-3 py-1.5 rounded-full w-fit max-w-full">
+              <span>📍</span>
+              <span className="truncate" title={product.location}>
+                {product.location}
+              </span>
+            </div>
           </div>
         </div>
-      </div>
+      </article>
     </Link>
   );
 }

@@ -2,58 +2,167 @@ import Link from "next/link";
 
 export default function HomePage() {
   return (
-    <div className="relative flex flex-col items-center justify-center min-h-[75vh] text-center space-y-10 px-4 py-12 overflow-hidden">
-      {/* Decorative Background Blobs */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-200 h-200 bg-indigo-50/50 rounded-full blur-3xl -z-10 pointer-events-none"></div>
-      <div className="absolute top-0 right-1/4 w-100 h-100 bg-purple-50/40 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+    <div className="py-4 md:py-8">
+      {/* แผ่นกระจกหลัก (Main Liquid Glass Showcase) */}
+      <section className="glass-panel rounded-[2.25rem] p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+        {/* แถบบนสไตล์กระจก */}
+        <div className="flex items-center justify-between mb-8 sm:mb-10">
+          <div className="inline-flex items-center gap-2.5 glass-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-violet-700">
+            <span className="w-2.5 h-2.5 rounded-full bg-linear-to-r from-violet-500 to-teal-400 shadow-sm"></span>
+            ReLife Market • ตลาดมือสองมหาวิทยาลัย
+          </div>
+          <div className="hidden sm:flex items-center gap-2">
+            <span className="w-7 h-7 rounded-full glass-pill flex items-center justify-center text-xs text-slate-500">
+              ✦
+            </span>
+            <span className="w-8 h-1 rounded-full bg-white/80"></span>
+          </div>
+        </div>
 
-      {/* Badge / Pill */}
-      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 text-sm font-medium mb-4 animate-in fade-in slide-in-from-bottom-4 duration-700">
-        <span className="flex h-2 w-2 rounded-full bg-indigo-600"></span>
-        แพลตฟอร์มซื้อขายของมือสองแห่งใหม่
-      </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* ฝั่งซ้าย: ข้อความหลักและปุ่ม Primary / Secondary Liquid Glass */}
+          <div className="lg:col-span-7 space-y-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.15]">
+              ส่งต่อสิ่งดีๆ ให้เพื่อนใน
+              <br />
+              มหาวิทยาลัย{" "}
+              <span className="bg-linear-to-r from-violet-600 via-indigo-600 to-teal-500 bg-clip-text text-transparent">
+                ReLife Market
+              </span>
+            </h1>
 
-      <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight text-slate-900 leading-[1.1]">
-        ส่งต่อสิ่งดีๆ ให้เพื่อนใน
-        <br className="hidden md:block" />
-        มหาวิทยาลัย <br className="hidden md:block" />
-        <span className="bg-linear-to-r from-indigo-600 via-purple-600 to-blue-500 bg-clip-text text-transparent inline-block mt-2">
-          ด้วย ReLife Market
-        </span>
-      </h1>
+            <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+              ซื้อขายและส่งต่อสินค้ามือสองอย่างปลอดภัยในรั้วมหาวิทยาลัย
+              พร้อมผู้ช่วย AI วิเคราะห์รูปสินค้าและแชทสดแบบเรียลไทม์
+            </p>
 
-      <p className="text-lg md:text-xl text-slate-500 max-w-2xl leading-relaxed">
-        ซื้อขายและส่งต่อสินค้ามือสองอย่างปลอดภัย พร้อมผู้ช่วย AI
-        ที่ทำให้การลงขายเป็นเรื่องง่ายเพียงไม่กี่คลิก
-      </p>
+            {/* ปุ่ม Primary (ม่วง) & Secondary (ฟ้าอมเขียว) อ้างอิง Liquid Glass UI Kit */}
+            <div className="flex flex-col sm:flex-row gap-4 pt-2">
+              <Link
+                href="/products"
+                className="glass-btn-primary px-8 py-4 rounded-full font-semibold text-base flex items-center justify-center gap-2.5"
+              >
+                <span>เริ่มค้นหาสินค้า</span>
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2.2}
+                    d="M17 8l4 4m0 0l-4 4m4-4H3"
+                  />
+                </svg>
+              </Link>
 
-      <div className="flex flex-col sm:flex-row gap-5 mt-10 w-full sm:w-auto">
-        <Link
-          href="/products"
-          className="group px-8 py-4 bg-slate-900 text-white font-semibold rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.2)] hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto flex items-center justify-center gap-2"
-        >
-          เริ่มค้นหาสินค้า
-          <svg
-            className="w-5 h-5 group-hover:translate-x-1 transition-transform"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M17 8l4 4m0 0l-4 4m4-4H3"
-            />
-          </svg>
-        </Link>
-        <Link
-          href="/products/create"
-          className="px-8 py-4 bg-white text-slate-700 border border-slate-200/80 font-semibold rounded-full shadow-sm hover:border-indigo-200 hover:bg-indigo-50/50 hover:text-indigo-700 hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto flex items-center justify-center gap-2"
-        >
-          <span className="animate-pulse">✨</span> ลงขายสินค้าด้วย AI
-        </Link>
-      </div>
+              <Link
+                href="/products/create"
+                className="glass-btn-secondary px-8 py-4 rounded-full font-semibold text-base flex items-center justify-center gap-2"
+              >
+                <span>✨</span>
+                <span>ลงขายสินค้าด้วย AI</span>
+              </Link>
+            </div>
+
+            {/* แถบจุดเด่นแบบ Pill กระจกใส */}
+            <div className="flex flex-wrap gap-3 pt-4">
+              <span className="glass-pill px-4 py-2 rounded-full text-xs sm:text-sm text-slate-700 font-medium inline-flex items-center gap-2">
+                <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-600 flex items-center justify-center text-xs font-bold">
+                  ✓
+                </span>
+                นัดรับปลอดภัยในมหาวิทยาลัย
+              </span>
+              <span className="glass-pill px-4 py-2 rounded-full text-xs sm:text-sm text-slate-700 font-medium inline-flex items-center gap-2">
+                <span className="w-5 h-5 rounded-full bg-violet-500/15 text-violet-600 flex items-center justify-center text-xs font-bold">
+                  ✓
+                </span>
+                AI ช่วยคิดชื่อและคำอธิบาย
+              </span>
+              <span className="glass-pill px-4 py-2 rounded-full text-xs sm:text-sm text-slate-700 font-medium inline-flex items-center gap-2">
+                <span className="w-5 h-5 rounded-full bg-teal-500/15 text-teal-600 flex items-center justify-center text-xs font-bold">
+                  ✓
+                </span>
+                Live Chat แจ้งเตือนทันที
+              </span>
+            </div>
+          </div>
+
+          {/* ฝั่งขวา: วิดเจ็ตกระจก Aqua Search & การ์ด Iridescent อ้างอิงจากรูปต้นแบบ */}
+          <div className="lg:col-span-5 space-y-5">
+            {/* การ์ดค้นหาโทน Aqua -> Lavender */}
+            <div className="glass-card-aqua rounded-4xl p-6 space-y-5">
+              <div className="flex items-center justify-between">
+                <div className="w-11 h-11 rounded-2xl bg-white/90 shadow-sm flex items-center justify-center text-xl">
+                  🛍️
+                </div>
+                <span className="w-9 h-9 rounded-full glass-pill flex items-center justify-center text-violet-600 text-xs font-bold">
+                  ●
+                </span>
+              </div>
+
+              <form action="/products" method="get" className="flex items-center gap-2.5">
+                <input
+                  type="text"
+                  name="q"
+                  placeholder="ค้นหาหนังสือ หอพัก เครื่องใช้ไฟฟ้า..."
+                  className="glass-input grow rounded-full px-5 py-3 text-sm placeholder:text-slate-400"
+                />
+                <button
+                  type="submit"
+                  aria-label="ค้นหาสินค้า"
+                  className="glass-btn-primary w-12 h-12 rounded-full flex items-center justify-center shrink-0"
+                >
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2.4}
+                      d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"
+                    />
+                  </svg>
+                </button>
+              </form>
+            </div>
+
+            {/* การ์ดไล่สีรุ้ง Peach -> Violet -> Sky (อ้างอิง Modern Glass UI Design) */}
+            <div className="glass-card-iridescent rounded-4xl p-6 sm:p-7 space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700/80">
+                  AI Smart Listing
+                </span>
+                <span className="w-10 h-5 rounded-full glass-pill"></span>
+              </div>
+
+              <div>
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+                  ลงขายของมือสองง่ายขึ้นด้วย AI
+                </h2>
+                <p className="text-sm text-slate-700/85 mt-1">
+                  แค่อัปโหลดรูปภาพ ระบบช่วยคิดชื่อ คำอธิบาย และจัดหมวดหมู่ให้อัตโนมัติ
+                </p>
+              </div>
+
+              <div className="pt-1">
+                <Link
+                  href="/products/create"
+                  className="glass-btn-soft inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-slate-900"
+                >
+                  <span>↑</span>
+                  <span>เริ่มลงขายสินค้าเลย</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

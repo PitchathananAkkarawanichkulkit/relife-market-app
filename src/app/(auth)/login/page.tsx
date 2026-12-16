@@ -2,24 +2,72 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { login } from "../actions";
+import { login, resendConfirmationEmail } from "../actions";
 import { createClient } from "@/lib/supabase/client";
+
+function isNextRedirectError(err: unknown): boolean {
+  return (
+    typeof err === "object" &&
+    err !== null &&
+    "digest" in err &&
+    typeof (err as { digest?: unknown }).digest === "string" &&
+    (err as { digest: string }).digest.startsWith("NEXT_REDIRECT")
+  );
+}
 
 export default function LoginPage() {
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
   const [redirectedFrom, setRedirectedFrom] = useState("/");
   const [isLoading, setIsLoading] = useState(false);
+  const [unconfirmedEmail, setUnconfirmedEmail] = useState("");
+  const [isResending, setIsResending] = useState(false);
 
-  const handleClientSubmit = async (formData: FormData) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (isLoading) return;
+
+    const formData = new FormData(e.currentTarget);
     setIsLoading(true);
     setErrorMsg("");
+    setSuccessMsg("");
+    setUnconfirmedEmail("");
 
-    const result = await login(formData);
-
-    if (result?.error) {
-      setErrorMsg(result.error);
+    try {
+      const result = await login(formData);
+      if (result?.error) {
+        setErrorMsg(result.error);
+        if (result.needsEmailConfirmation && result.email) {
+          setUnconfirmedEmail(result.email);
+        }
+        setIsLoading(false);
+      }
+    } catch (err) {
+      if (isNextRedirectError(err)) {
+        return;
+      }
+      console.error("Login submit error:", err);
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : "เกิดข้อผิดพลาดในการเข้าสู่ระบบ กรุณาลองใหม่อีกครั้ง"
+      );
       setIsLoading(false);
+    }
+  };
+
+  const handleResendConfirmation = async () => {
+    if (!unconfirmedEmail || isResending) return;
+    setIsResending(true);
+    setErrorMsg("");
+    const res = await resendConfirmationEmail(unconfirmedEmail);
+    setIsResending(false);
+
+    if (res.error) {
+      setErrorMsg(res.error);
+    } else if (res.success) {
+      setSuccessMsg(res.success);
+      setUnconfirmedEmail("");
     }
   };
 
@@ -70,28 +118,43 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto mt-16 bg-white p-8 sm:p-10 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100">
+    <div className="max-w-md mx-auto mt-10 mb-12 glass-panel p-8 sm:p-10 rounded-[2.25rem]">
       <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-slate-900 mb-3 tracking-tight">
+        <span className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold text-violet-700 mb-3">
+          ✦ Welcome Back
+        </span>
+        <h1 className="text-3xl font-bold text-slate-900 mb-2 tracking-tight">
           เข้าสู่ระบบ
         </h1>
-        <p className="text-slate-500 text-sm">
+        <p className="text-slate-600 text-sm">
           เข้าสู่ระบบหรือสมัครสมาชิกเพื่อเริ่มต้นซื้อขายสินค้ามือสอง
         </p>
       </div>
 
-      <form action={handleClientSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <input type="hidden" name="redirectedFrom" value={redirectedFrom} />
 
         {successMsg && (
-          <div className="p-3 bg-emerald-50 text-emerald-700 border border-emerald-200 text-sm rounded-xl text-center font-medium">
+          <div className="p-3.5 bg-emerald-500/15 text-emerald-800 border border-emerald-300/60 text-sm rounded-2xl text-center font-medium">
             {successMsg}
           </div>
         )}
 
         {errorMsg && (
-          <div className="p-3 bg-red-50 text-red-600 border border-red-200 text-sm rounded-xl text-center font-medium">
-            {errorMsg}
+          <div className="p-3.5 bg-rose-500/15 text-rose-700 border border-rose-300/60 text-sm rounded-2xl text-center font-medium space-y-2">
+            <p>{errorMsg}</p>
+            {unconfirmedEmail && (
+              <button
+                type="button"
+                onClick={handleResendConfirmation}
+                disabled={isResending}
+                className="glass-btn-soft px-4 py-1.5 rounded-full text-xs font-semibold text-violet-700 disabled:opacity-60"
+              >
+                {isResending
+                  ? "กำลังส่งอีเมล..."
+                  : "ส่งลิงก์ยืนยันอีเมลอีกครั้ง"}
+              </button>
+            )}
           </div>
         )}
 
@@ -103,20 +166,28 @@ export default function LoginPage() {
             type="email"
             name="email"
             required
-            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all"
+            className="glass-input w-full px-5 py-3 rounded-full text-sm"
             placeholder="student@university.ac.th"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">
-            รหัสผ่าน (Password)
-          </label>
+          <div className="flex items-center justify-between mb-1.5">
+            <label className="block text-sm font-medium text-slate-700">
+              รหัสผ่าน (Password)
+            </label>
+            <Link
+              href="/forgot-password"
+              className="text-xs font-semibold text-violet-700 hover:text-violet-800 hover:underline transition-colors"
+            >
+              ลืมรหัสผ่าน?
+            </Link>
+          </div>
           <input
             type="password"
             name="password"
             required
-            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all"
+            className="glass-input w-full px-5 py-3 rounded-full text-sm"
             placeholder="รหัสผ่าน"
           />
         </div>
@@ -124,26 +195,24 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full bg-slate-900 text-white py-3.5 px-4 rounded-xl font-semibold hover:bg-slate-800 transition-colors disabled:opacity-50 shadow-sm mt-2"
+          className="glass-btn-primary w-full py-3.5 px-5 rounded-full font-semibold disabled:opacity-50 mt-2"
         >
           {isLoading ? "กำลังเข้าสู่ระบบ..." : "เข้าสู่ระบบ (Login)"}
         </button>
       </form>
 
       <div className="mt-6">
-        <div className="relative">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-slate-200"></div>
-          </div>
-          <div className="relative flex justify-center text-sm">
-            <span className="px-4 bg-white text-slate-400">หรือ</span>
-          </div>
+        <div className="relative flex items-center justify-center my-5">
+          <div className="w-full border-t border-white/75"></div>
+          <span className="glass-pill px-4 py-1 rounded-full text-xs text-slate-500 absolute">
+            หรือ
+          </span>
         </div>
 
         <button
           type="button"
           onClick={handleGoogleLogin}
-          className="mt-6 w-full flex items-center justify-center gap-3 bg-white border border-slate-200 text-slate-700 py-3 px-4 rounded-xl font-semibold hover:bg-slate-50 transition-colors shadow-sm"
+          className="glass-btn-soft mt-4 w-full flex items-center justify-center gap-3 py-3 px-4 rounded-full font-semibold text-slate-800"
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24">
             <path
@@ -171,7 +240,7 @@ export default function LoginPage() {
         ยังไม่มีบัญชีสมาชิก?{" "}
         <Link
           href="/register"
-          className="text-indigo-600 hover:text-indigo-700 hover:underline font-semibold transition-colors"
+          className="text-violet-700 hover:text-violet-800 hover:underline font-semibold transition-colors"
         >
           สมัครสมาชิกที่นี่
         </Link>

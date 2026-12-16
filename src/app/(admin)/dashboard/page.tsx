@@ -64,34 +64,34 @@ export default async function AdminDashboardPage() {
   });
 
   return (
-    <div className="max-w-7xl mx-auto">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">
+    <div className="max-w-7xl mx-auto space-y-6">
+      <h1 className="text-2xl font-bold text-slate-900">
         Dashboard ผู้ดูแลระบบ
       </h1>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col">
-          <span className="text-gray-500 text-sm font-medium">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="glass-card-aqua p-6 rounded-4xl flex flex-col">
+          <span className="text-slate-700 text-sm font-semibold">
             ผู้ใช้งานทั้งหมด
           </span>
-          <span className="text-3xl font-bold text-blue-600 mt-2">
+          <span className="text-4xl font-extrabold text-violet-700 mt-2">
             {stats.totalUsers}
           </span>
         </div>
-        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col">
-          <span className="text-gray-500 text-sm font-medium">
+        <div className="glass-card p-6 rounded-4xl flex flex-col">
+          <span className="text-slate-600 text-sm font-semibold">
             สินค้าที่กำลังลงขาย
           </span>
-          <span className="text-3xl font-bold text-green-600 mt-2">
+          <span className="text-4xl font-extrabold text-teal-600 mt-2">
             {stats.activeProducts}
           </span>
         </div>
-        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col">
-          <span className="text-gray-500 text-sm font-medium">
+        <div className="glass-card-iridescent p-6 rounded-4xl flex flex-col">
+          <span className="text-slate-700 text-sm font-semibold">
             รายงานรอการตรวจสอบ
           </span>
-          <span className="text-3xl font-bold text-red-600 mt-2">
+          <span className="text-4xl font-extrabold text-rose-600 mt-2">
             {stats.reportedItems}
           </span>
         </div>

@@ -10,7 +10,6 @@ export default async function Navbar() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // ตรวจสอบสิทธิ์ Admin เพื่อซ่อน/แสดงลิงก์แอดมินเฉพาะผู้ที่มีสิทธิ์จริง
   let isAdmin = false;
   if (user) {
     if (
@@ -38,27 +37,31 @@ export default async function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-white/75 backdrop-blur-xl border-b border-slate-200/40 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
+    <header className="sticky top-3 z-50 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto glass-panel rounded-full px-4 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/"
-          className="text-2xl font-black bg-linear-to-r from-indigo-600 via-purple-600 to-blue-500 bg-clip-text text-transparent hover:opacity-80 transition-opacity shrink-0"
+          className="flex items-center gap-2.5 group shrink-0"
         >
-          ReLife Market
+          <span className="w-9 h-9 rounded-full glass-btn-primary flex items-center justify-center text-sm font-bold shadow-md">
+            RL
+          </span>
+          <span className="text-xl sm:text-2xl font-bold tracking-tight bg-linear-to-r from-violet-700 via-indigo-600 to-teal-600 bg-clip-text text-transparent group-hover:opacity-85 transition-opacity">
+            ReLife Market
+          </span>
         </Link>
 
-        <nav className="flex flex-wrap items-center gap-3 sm:gap-5 text-sm font-medium">
+        <nav className="flex flex-wrap items-center gap-2 sm:gap-3 text-sm font-medium">
           <Link
             href="/products"
-            className="relative text-slate-600 hover:text-indigo-600 transition-colors group"
+            className="glass-pill px-4 py-2 rounded-full text-slate-700 hover:text-violet-700 hover:bg-white/80 transition-all"
           >
             ค้นหาสินค้า
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-indigo-600 transition-all group-hover:w-full"></span>
           </Link>
 
           <Link
             href="/products/create"
-            className="bg-linear-to-r from-indigo-500 to-purple-500 text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-semibold flex items-center gap-1.5 shadow-[0_4px_14px_0_rgb(99,102,241,0.39)] hover:shadow-[0_6px_20px_rgba(99,102,241,0.23)] hover:-translate-y-0.5 transition-all"
+            className="glass-btn-primary px-4 sm:px-5 py-2 rounded-full font-semibold flex items-center gap-1.5"
           >
             <svg
               className="w-4 h-4"
@@ -77,20 +80,20 @@ export default async function Navbar() {
           </Link>
 
           {user ? (
-            <div className="flex flex-wrap items-center gap-3 sm:gap-5 sm:ml-2 sm:pl-6 sm:border-l border-slate-200">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 sm:ml-1 sm:pl-3 sm:border-l border-white/70">
               <Link
                 href="/my-listings"
-                className="relative text-slate-600 hover:text-indigo-600 transition-colors group"
+                className="px-3.5 py-2 rounded-full text-slate-700 hover:text-violet-700 hover:bg-white/65 transition-all"
               >
                 ประกาศของฉัน
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-indigo-600 transition-all group-hover:w-full"></span>
               </Link>
+
               <ChatNotifier userId={user.id} />
 
               {isAdmin && (
                 <Link
                   href="/dashboard"
-                  className="relative text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-full font-semibold transition-colors"
+                  className="glass-btn-secondary px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold"
                 >
                   🛡️ แอดมิน
                 </Link>
@@ -98,32 +101,38 @@ export default async function Navbar() {
 
               <Link
                 href="/profile"
-                className="flex items-center gap-2 text-slate-700 hover:text-indigo-600 transition-colors font-medium bg-slate-100/80 hover:bg-indigo-50 px-3 py-1.5 rounded-full"
+                className="glass-btn-soft flex items-center gap-2 px-3.5 py-1.5 rounded-full text-slate-800 font-medium"
               >
-                <span className="text-lg">👤</span>{" "}
-                {user.user_metadata?.full_name || "บัญชีของฉัน"}
+                <span className="w-6 h-6 rounded-full bg-linear-to-br from-violet-500 to-teal-400 text-white text-xs flex items-center justify-center font-bold">
+                  {(user.user_metadata?.full_name || "U")
+                    .charAt(0)
+                    .toUpperCase()}
+                </span>
+                <span className="max-w-28 truncate">
+                  {user.user_metadata?.full_name || "บัญชีของฉัน"}
+                </span>
               </Link>
 
               <form action={logout}>
                 <button
                   type="submit"
-                  className="text-slate-500 hover:text-red-500 transition-colors text-sm font-medium px-2 py-1 rounded-md hover:bg-red-50"
+                  className="text-slate-500 hover:text-rose-600 transition-colors text-xs sm:text-sm font-medium px-3 py-1.5 rounded-full hover:bg-rose-50/80"
                 >
                   ออกจากระบบ
                 </button>
               </form>
             </div>
           ) : (
-            <div className="flex items-center gap-4 sm:ml-2 sm:pl-6 sm:border-l border-slate-200">
+            <div className="flex items-center gap-2 sm:ml-1 sm:pl-3 sm:border-l border-white/70">
               <Link
                 href="/login"
-                className="text-slate-600 hover:text-indigo-600 font-medium transition-colors"
+                className="glass-btn-soft px-4 py-2 rounded-full text-slate-700 font-medium"
               >
                 เข้าสู่ระบบ
               </Link>
               <Link
                 href="/register"
-                className="bg-slate-900 text-white px-5 py-2.5 rounded-full font-medium hover:bg-slate-800 transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
+                className="glass-btn-secondary px-4 sm:px-5 py-2 rounded-full font-semibold"
               >
                 สมัครสมาชิก
               </Link>

@@ -226,17 +226,21 @@ export default function CreateProductPage() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto bg-white p-6 md:p-10 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100">
-      <h1 className="text-3xl font-bold text-slate-900 mb-8 tracking-tight flex items-center gap-2">
-        <span className="bg-linear-to-r from-indigo-600 to-blue-500 bg-clip-text text-transparent">
-          ลงขายสินค้าด้วย AI
-        </span>{" "}
-        ✨
-      </h1>
+    <div className="max-w-2xl mx-auto glass-panel p-6 md:p-10 rounded-[2.25rem]">
+      <div className="mb-8">
+        <span className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold text-violet-700 mb-3">
+          ✨ AI Smart Listing
+        </span>
+        <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
+          <span className="bg-linear-to-r from-violet-700 via-indigo-600 to-teal-600 bg-clip-text text-transparent">
+            ลงขายสินค้าด้วย AI
+          </span>
+        </h1>
+      </div>
 
       <div className="space-y-6">
-        {/* ส่วนอัปโหลดรูปภาพ */}
-        <div className="border-2 border-dashed border-indigo-200 rounded-2xl p-8 text-center bg-indigo-50/50 hover:bg-indigo-50 transition-colors cursor-pointer relative group">
+        {/* ส่วนอัปโหลดรูปภาพสไตล์ Aqua Liquid Glass */}
+        <div className="glass-card-aqua border-dashed border-2 border-white/85 rounded-4xl p-8 text-center transition-all hover:brightness-[1.02] cursor-pointer relative group">
           <input
             type="file"
             accept="image/jpeg, image/png, image/webp"
@@ -246,30 +250,30 @@ export default function CreateProductPage() {
           />
           {imagePreview ? (
             <div className="flex flex-col items-center w-full">
-              <div className="relative h-48 w-full mb-4">
+              <div className="relative h-52 w-full mb-4">
                 <Image
                   src={imagePreview}
                   alt="Preview"
                   fill
                   unoptimized
-                  className="object-cover rounded-xl shadow-sm"
+                  className="object-cover rounded-3xl border border-white/80 shadow-md"
                 />
               </div>
-              <span className="text-indigo-600 font-medium text-sm bg-white px-4 py-1.5 rounded-full shadow-sm border border-indigo-100 group-hover:bg-indigo-50 transition-colors">
+              <span className="glass-btn-soft text-violet-700 font-semibold text-sm px-5 py-2 rounded-full">
                 เปลี่ยนรูปภาพ
               </span>
             </div>
           ) : (
-            <div className="text-slate-500 flex flex-col items-center gap-3">
-              <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm border border-indigo-50 mb-2">
+            <div className="text-slate-600 flex flex-col items-center gap-3">
+              <div className="w-16 h-16 glass-btn-soft rounded-full flex items-center justify-center mb-1">
                 <span className="text-2xl">📸</span>
               </div>
               <div>
-                <p className="font-semibold text-lg text-slate-700">
+                <p className="font-bold text-lg text-slate-900">
                   อัปโหลดรูปภาพสินค้า
                 </p>
-                <p className="text-sm mt-1 text-slate-500">
-                  ให้ AI ช่วยวิเคราะห์และเขียนรายละเอียดให้คุณ
+                <p className="text-sm mt-1 text-slate-600">
+                  ให้ AI ช่วยวิเคราะห์และเขียนรายละเอียดให้คุณอัตโนมัติ
                 </p>
               </div>
             </div>
@@ -277,14 +281,14 @@ export default function CreateProductPage() {
         </div>
 
         {isAnalyzing && (
-          <div className="p-4 bg-indigo-50 text-indigo-700 rounded-xl flex items-center gap-3 border border-indigo-100 font-medium">
-            <div className="w-5 h-5 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+          <div className="p-4 glass-pill text-violet-800 rounded-2xl flex items-center gap-3 font-medium">
+            <div className="w-5 h-5 border-2 border-violet-600 border-t-transparent rounded-full animate-spin"></div>
             กำลังให้ AI ช่วยคิดชื่อและคำอธิบายสินค้า...
           </div>
         )}
 
         {aiWarning && (
-          <div className="p-4 bg-amber-50 text-amber-800 rounded-xl border border-amber-200 text-sm font-medium">
+          <div className="p-4 bg-amber-400/20 text-amber-900 rounded-2xl border border-amber-300/70 text-sm font-medium">
             ⚠️ {aiWarning}
           </div>
         )}
@@ -300,7 +304,7 @@ export default function CreateProductPage() {
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all"
+              className="glass-input w-full px-5 py-3 rounded-full text-sm"
             />
           </div>
 
@@ -313,7 +317,7 @@ export default function CreateProductPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={4}
-              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all resize-none"
+              className="glass-input w-full px-5 py-3.5 rounded-3xl text-sm resize-none"
             />
           </div>
 
@@ -328,7 +332,7 @@ export default function CreateProductPage() {
                 min="0"
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all"
+                className="glass-input w-full px-5 py-3 rounded-full text-sm"
               />
             </div>
 
@@ -341,7 +345,7 @@ export default function CreateProductPage() {
                 disabled={isLoadingOptions}
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all bg-white disabled:bg-slate-50"
+                className="glass-input w-full px-5 py-3 rounded-full text-sm disabled:opacity-60"
               >
                 <option value="">
                   {isLoadingOptions
@@ -365,7 +369,7 @@ export default function CreateProductPage() {
                 disabled={isLoadingOptions}
                 value={locationId}
                 onChange={(e) => setLocationId(e.target.value)}
-                className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all bg-white disabled:bg-slate-50"
+                className="glass-input w-full px-5 py-3 rounded-full text-sm disabled:opacity-60"
               >
                 <option value="">
                   {isLoadingOptions
@@ -385,7 +389,7 @@ export default function CreateProductPage() {
           <button
             type="submit"
             disabled={isSubmitting || isAnalyzing || isLoadingOptions}
-            className="w-full mt-6 bg-slate-900 text-white py-3.5 px-4 rounded-xl font-semibold hover:bg-slate-800 transition-colors disabled:opacity-50 shadow-sm"
+            className="glass-btn-primary w-full mt-4 py-4 px-5 rounded-full font-semibold disabled:opacity-50"
           >
             {isSubmitting ? "กำลังบันทึก..." : "ยืนยันการลงขาย"}
           </button>

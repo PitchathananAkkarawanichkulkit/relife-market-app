@@ -31,9 +31,9 @@ export default function ProductFilters({
 
   const hasActiveFilters = Boolean(
     initialQuery ||
-    initialCategory ||
-    initialLocation ||
-    (initialSort && initialSort !== "newest")
+      initialCategory ||
+      initialLocation ||
+      (initialSort && initialSort !== "newest")
   );
 
   const applyFilters = (next: {
@@ -72,13 +72,13 @@ export default function ProductFilters({
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white/90 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm mb-8 space-y-4"
+      className="glass-card-aqua p-4 sm:p-5 rounded-4xl mb-8 space-y-4"
     >
-      <div className="flex flex-col md:flex-row gap-3">
-        {/* ช่องค้นหาชื่อหรือรายละเอียดสินค้า */}
+      <div className="flex flex-col sm:flex-row gap-3">
+        {/* ช่องค้นหา Pill ขาวขุ่นอ้างอิง Search projects... */}
         <div className="relative grow">
           <svg
-            className="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -95,14 +95,14 @@ export default function ProductFilters({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="ค้นหาชื่อสินค้า หรือรายละเอียด..."
-            className="w-full pl-11 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 outline-none transition-all"
+            className="glass-input w-full pl-12 pr-5 py-3 rounded-full text-sm placeholder:text-slate-400"
           />
         </div>
 
         <button
           type="submit"
           disabled={isPending}
-          className="px-6 py-2.5 bg-indigo-600 text-white text-sm font-semibold rounded-xl hover:bg-indigo-700 transition-colors disabled:opacity-60 shrink-0"
+          className="glass-btn-primary px-7 py-3 text-sm font-semibold rounded-full disabled:opacity-60 shrink-0"
         >
           {isPending ? "กำลังค้นหา..." : "ค้นหา"}
         </button>
@@ -118,7 +118,7 @@ export default function ProductFilters({
             setCategory(val);
             applyFilters({ q: query, category: val, location, sort });
           }}
-          className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all"
+          className="glass-input w-full px-4 py-2.5 rounded-full text-sm text-slate-700"
         >
           <option value="">หมวดหมู่ทั้งหมด</option>
           {categories.map((cat) => (
@@ -136,7 +136,7 @@ export default function ProductFilters({
             setLocation(val);
             applyFilters({ q: query, category, location: val, sort });
           }}
-          className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all"
+          className="glass-input w-full px-4 py-2.5 rounded-full text-sm text-slate-700"
         >
           <option value="">จุดนัดรับทั้งหมด</option>
           {locations.map((loc) => (
@@ -155,7 +155,7 @@ export default function ProductFilters({
               setSort(val);
               applyFilters({ q: query, category, location, sort: val });
             }}
-            className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all"
+            className="glass-input w-full px-4 py-2.5 rounded-full text-sm text-slate-700"
           >
             <option value="newest">เรียงตาม: ลงขายล่าสุด</option>
             <option value="price_asc">เรียงตาม: ราคาต่ำ → สูง</option>
@@ -167,7 +167,7 @@ export default function ProductFilters({
               type="button"
               onClick={handleReset}
               disabled={isPending}
-              className="px-3.5 py-2.5 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors whitespace-nowrap"
+              className="glass-btn-soft px-4 py-2.5 text-sm font-medium text-slate-700 rounded-full whitespace-nowrap"
             >
               ล้างค่า
             </button>

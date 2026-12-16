@@ -104,18 +104,20 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
 
   return (
     <div className="max-w-7xl mx-auto">
-      <div className="mb-8 p-8 rounded-3xl bg-linear-to-br from-indigo-50 via-white to-purple-50 border border-indigo-100/50 shadow-sm relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+      <div className="mb-7 p-6 sm:p-8 rounded-4xl glass-card-iridescent relative overflow-hidden">
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h1 className="text-4xl font-black text-transparent bg-clip-text bg-linear-to-r from-indigo-700 to-purple-700">
+            <span className="glass-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-violet-700 mb-3">
+              ✦ Marketplace
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-bold text-slate-900">
               สินค้าทั้งหมด
             </h1>
-            <p className="text-slate-500 mt-3 font-medium text-lg">
+            <p className="text-slate-700 mt-2 font-medium text-base sm:text-lg">
               เลือกซื้อสินค้ามือสองราคาประหยัดจากเพื่อนๆ ในมหาวิทยาลัย
             </p>
           </div>
-          <span className="text-sm font-semibold text-indigo-700 bg-white/80 px-4 py-2 rounded-full border border-indigo-100 w-fit">
+          <span className="glass-btn-soft text-sm font-semibold text-violet-700 px-5 py-2.5 rounded-full w-fit">
             พบ {products.length.toLocaleString("th-TH")} รายการ
           </span>
         </div>
@@ -163,13 +165,13 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             );
           })
         ) : (
-          <div className="col-span-full py-16 text-center bg-white rounded-3xl border border-slate-100 shadow-sm space-y-3">
-            <p className="text-lg font-semibold text-slate-700">
+          <div className="col-span-full py-16 text-center glass-panel rounded-4xl space-y-3 px-6">
+            <p className="text-lg font-semibold text-slate-800">
               {isFiltered
                 ? "ไม่พบสินค้าที่ตรงกับเงื่อนไขการค้นหา"
                 : "ไม่พบรายการสินค้าที่พร้อมขาย"}
             </p>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-slate-600">
               {isFiltered
                 ? "ลองเปลี่ยนคำค้นหา หรือล้างตัวกรองเพื่อดูสินค้าทั้งหมด"
                 : "เป็นคนแรกที่ลงขายสินค้ามือสองได้เลย!"}
@@ -178,7 +180,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
               <div className="pt-2">
                 <Link
                   href="/products"
-                  className="inline-flex items-center px-5 py-2.5 bg-indigo-600 text-white text-sm font-semibold rounded-xl hover:bg-indigo-700 transition-colors"
+                  className="glass-btn-primary inline-flex items-center px-6 py-2.5 text-sm font-semibold rounded-full"
                 >
                   ดูสินค้าทั้งหมด
                 </Link>

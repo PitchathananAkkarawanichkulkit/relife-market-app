@@ -48,12 +48,12 @@ export default async function AdminLayout({
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200/70">
+      <div className="glass-panel rounded-4xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-2">
-            Admin Panel
+          <span className="glass-pill inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-violet-700 px-3 py-1 rounded-full mb-2">
+            ✦ Admin Panel
           </span>
-          <h2 className="text-lg font-bold text-slate-800">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900">
             ระบบจัดการหลังบ้าน ReLife Market
           </h2>
         </div>

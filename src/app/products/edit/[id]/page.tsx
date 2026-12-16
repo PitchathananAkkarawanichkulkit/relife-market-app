@@ -143,16 +143,20 @@ export default function EditProductPage(props: {
   };
 
   if (isLoading) {
-    return <div className="text-center py-12 text-slate-500">กำลังโหลดข้อมูล...</div>;
+    return (
+      <div className="max-w-2xl mx-auto glass-panel rounded-4xl text-center py-12 text-slate-600">
+        กำลังโหลดข้อมูล...
+      </div>
+    );
   }
 
   if (errorMessage) {
     return (
-      <div className="max-w-xl mx-auto bg-white p-8 rounded-2xl shadow-sm border border-slate-100 text-center space-y-4">
-        <p className="text-red-600 font-semibold">{errorMessage}</p>
+      <div className="max-w-xl mx-auto glass-panel p-8 rounded-4xl text-center space-y-4">
+        <p className="text-rose-600 font-semibold">{errorMessage}</p>
         <Link
           href="/my-listings"
-          className="inline-block px-5 py-2.5 bg-slate-900 text-white rounded-xl text-sm font-medium hover:bg-slate-800 transition"
+          className="glass-btn-primary inline-block px-6 py-2.5 rounded-full text-sm font-semibold"
         >
           กลับไปหน้าประกาศของฉัน
         </Link>
@@ -161,14 +165,14 @@ export default function EditProductPage(props: {
   }
 
   return (
-    <div className="max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-100">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">
+    <div className="max-w-2xl mx-auto glass-panel p-6 md:p-10 rounded-[2.25rem]">
+      <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-6">
         แก้ไขประกาศสินค้า
       </h1>
 
-      <form onSubmit={handleUpdate} className="space-y-4">
+      <form onSubmit={handleUpdate} className="space-y-5">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
             ชื่อสินค้า
           </label>
           <input
@@ -178,12 +182,12 @@ export default function EditProductPage(props: {
             onChange={(e) =>
               setFormData({ ...formData, title: e.target.value })
             }
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 outline-none"
+            className="glass-input w-full px-5 py-3 rounded-full text-sm"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
             รายละเอียดสินค้า
           </label>
           <textarea
@@ -193,13 +197,13 @@ export default function EditProductPage(props: {
               setFormData({ ...formData, description: e.target.value })
             }
             rows={5}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 outline-none"
+            className="glass-input w-full px-5 py-3.5 rounded-3xl text-sm resize-none"
           />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
               ราคา (บาท)
             </label>
             <input
@@ -210,12 +214,12 @@ export default function EditProductPage(props: {
               onChange={(e) =>
                 setFormData({ ...formData, price: e.target.value })
               }
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 outline-none"
+              className="glass-input w-full px-5 py-3 rounded-full text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
               สถานะสินค้า
             </label>
             <select
@@ -227,7 +231,7 @@ export default function EditProductPage(props: {
                     e.target.value === "Sold" ? "Sold" : "Available",
                 })
               }
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 outline-none bg-white"
+              className="glass-input w-full px-5 py-3 rounded-full text-sm"
             >
               <option value="Available">พร้อมขาย</option>
               <option value="Sold">ขายแล้ว</option>
@@ -235,7 +239,7 @@ export default function EditProductPage(props: {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
               หมวดหมู่
             </label>
             <select
@@ -244,7 +248,7 @@ export default function EditProductPage(props: {
               onChange={(e) =>
                 setFormData({ ...formData, categoryId: e.target.value })
               }
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 outline-none bg-white"
+              className="glass-input w-full px-5 py-3 rounded-full text-sm"
             >
               <option value="">-- เลือกหมวดหมู่ --</option>
               {categories.map((cat) => (
@@ -256,7 +260,7 @@ export default function EditProductPage(props: {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
               จุดนัดรับ (ภายในมหาวิทยาลัย)
             </label>
             <select
@@ -265,7 +269,7 @@ export default function EditProductPage(props: {
               onChange={(e) =>
                 setFormData({ ...formData, locationId: e.target.value })
               }
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 outline-none bg-white"
+              className="glass-input w-full px-5 py-3 rounded-full text-sm"
             >
               <option value="">-- เลือกจุดนัดรับ --</option>
               {locations.map((loc) => (
@@ -278,17 +282,17 @@ export default function EditProductPage(props: {
           </div>
         </div>
 
-        <div className="flex gap-4 pt-4">
+        <div className="flex gap-3 pt-4">
           <button
             type="submit"
             disabled={isUpdating}
-            className="flex-1 bg-blue-600 text-white py-3 px-4 rounded-md font-semibold hover:bg-blue-700 transition disabled:opacity-50"
+            className="glass-btn-primary flex-1 py-3.5 px-5 rounded-full font-semibold disabled:opacity-50"
           >
             {isUpdating ? "กำลังบันทึก..." : "บันทึกการแก้ไข"}
           </button>
           <Link
             href="/my-listings"
-            className="flex-1 bg-gray-100 text-gray-700 text-center py-3 px-4 rounded-md font-semibold hover:bg-gray-200 transition"
+            className="glass-btn-soft flex-1 text-center py-3.5 px-5 rounded-full font-semibold text-slate-700"
           >
             ยกเลิก
           </Link>

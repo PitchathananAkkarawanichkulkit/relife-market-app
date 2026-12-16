@@ -87,44 +87,51 @@ export async function proxy(request: NextRequest) {
   }
 
   // 6. ตรวจสอบสถานะ Banned และสิทธิ์ Admin สำหรับผู้ใช้ที่ล็อกอินอยู่
-  if (user && (isProtectedRoute || isAdminRoute || isAuthRoute)) {
-    const adminSupabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-      {
-        auth: {
-          autoRefreshToken: false,
-          persistSession: false,
-        },
+  if (user && (isProtectedRoute || isAdminRoute || (isAuthRoute && request.method === "GET"))) {
+    try {
+      const adminSupabase = createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL!,
+        process.env.SUPABASE_SERVICE_ROLE_KEY!,
+        {
+          auth: {
+            autoRefreshToken: false,
+            persistSession: false,
+          },
+        }
+      );
+
+      const { data: dbUser, error } = await adminSupabase
+        .from("users_tb")
+        .select("role, status")
+        .eq("userId", user.id)
+        .maybeSingle();
+
+      if (error) {
+        console.error("User role/status check error:", error);
       }
-    );
 
-    const { data: dbUser, error } = await adminSupabase
-      .from("users_tb")
-      .select("role, status")
-      .eq("userId", user.id)
-      .maybeSingle();
+      // หากบัญชีถูกระงับ ให้ Sign out และเด้งไปหน้า Login พร้อมข้อความแจ้งเตือน
+      if (dbUser?.status === "Banned") {
+        await supabase.auth.signOut();
+        return createRedirectResponse("/login", {
+          error: "บัญชีของคุณถูกระงับการใช้งาน กรุณาติดต่อผู้ดูแลระบบ",
+        });
+      }
 
-    if (error) {
-      console.error("User role/status check error:", error);
-    }
+      // ถ้าล็อกอินแล้ว (และไม่ถูกแบน) แต่เข้าหน้า Login หรือ Register ให้กลับหน้าหลัก
+      if (isAuthRoute) {
+        return createRedirectResponse("/");
+      }
 
-    // หากบัญชีถูกระงับ ให้ Sign out และเด้งไปหน้า Login พร้อมข้อความแจ้งเตือน
-    if (dbUser?.status === "Banned") {
-      await supabase.auth.signOut();
-      return createRedirectResponse("/login", {
-        error: "บัญชีของคุณถูกระงับการใช้งาน กรุณาติดต่อผู้ดูแลระบบ",
-      });
-    }
-
-    // ถ้าล็อกอินแล้ว (และไม่ถูกแบน) แต่เข้าหน้า Login หรือ Register ให้กลับหน้าหลัก
-    if (isAuthRoute) {
-      return createRedirectResponse("/");
-    }
-
-    // ถ้าเข้าหน้า Admin แต่ไม่ใช่ role admin ให้กลับหน้าหลัก
-    if (isAdminRoute && dbUser?.role !== "admin") {
-      return createRedirectResponse("/");
+      // ถ้าเข้าหน้า Admin แต่ไม่ใช่ role admin ให้กลับหน้าหลัก
+      if (isAdminRoute && dbUser?.role !== "admin") {
+        return createRedirectResponse("/");
+      }
+    } catch (proxyErr) {
+      console.error("Proxy user check exception:", proxyErr);
+      if (isAdminRoute) {
+        return createRedirectResponse("/");
+      }
     }
   }
 

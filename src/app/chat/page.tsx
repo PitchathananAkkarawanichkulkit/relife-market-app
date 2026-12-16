@@ -107,17 +107,19 @@ export default async function ChatInboxPage() {
   return (
     <div className="max-w-4xl mx-auto">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">ข้อความของคุณ</h1>
-        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
+          ข้อความของคุณ
+        </h1>
+        <span className="glass-pill inline-flex items-center gap-2 text-xs font-semibold text-teal-800 px-3.5 py-1.5 rounded-full">
+          <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
           อัปเดตสด (Live)
         </span>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="glass-panel rounded-4xl overflow-hidden">
         {!user ? (
-          <div className="p-12 text-center text-gray-500">
-            <p className="text-lg font-medium">กรุณาเข้าสู่ระบบ</p>
+          <div className="p-12 text-center text-slate-600">
+            <p className="text-lg font-semibold">กรุณาเข้าสู่ระบบ</p>
             <p className="text-sm mt-1">เพื่อดูข้อความสนทนาของคุณ</p>
           </div>
         ) : (

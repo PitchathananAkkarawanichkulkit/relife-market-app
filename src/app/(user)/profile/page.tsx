@@ -22,48 +22,56 @@ export default async function ProfilePage() {
   const isVerified = userData?.isVerified ?? user.email_confirmed_at != null;
 
   return (
-    <div className="max-w-3xl mx-auto">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">ข้อมูลส่วนตัว</h1>
+    <div className="max-w-3xl mx-auto space-y-6">
+      <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
+        ข้อมูลส่วนตัว
+      </h1>
 
-      <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
-        <div className="flex items-center gap-4 mb-8">
-          <div className="w-20 h-20 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-3xl font-bold">
+      <div className="glass-panel p-6 sm:p-8 rounded-[2.25rem] space-y-8">
+        <div className="glass-card-iridescent rounded-3xl p-6 flex flex-col sm:flex-row items-center gap-5">
+          <div className="w-20 h-20 glass-btn-primary rounded-full flex items-center justify-center text-3xl font-bold shrink-0">
             {profileName.charAt(0).toUpperCase()}
           </div>
-          <div>
-            <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+          <div className="text-center sm:text-left">
+            <h2 className="text-2xl font-bold text-slate-900 flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
               {profileName}
               {isVerified && (
-                <span className="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full">✓ ยืนยันตัวตนแล้ว</span>
+                <span className="glass-btn-soft text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full">
+                  ✓ ยืนยันตัวตนแล้ว
+                </span>
               )}
             </h2>
-            <p className="text-gray-500">{profileEmail}</p>
+            <p className="text-slate-700 mt-1">{profileEmail}</p>
           </div>
         </div>
 
         <div className="space-y-4 max-w-md">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">ชื่อแสดงผล</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
+              ชื่อแสดงผล
+            </label>
             <input
               type="text"
               disabled
               value={profileName}
-              className="w-full px-4 py-2 border border-gray-300 rounded-md bg-gray-50 text-gray-500 outline-none"
+              className="glass-input w-full px-5 py-3 rounded-full text-sm text-slate-600 opacity-85"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">อีเมลมหาวิทยาลัย</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
+              อีเมลมหาวิทยาลัย
+            </label>
             <input
               type="email"
               disabled
               value={profileEmail}
-              className="w-full px-4 py-2 border border-gray-300 rounded-md bg-gray-50 text-gray-500 outline-none"
+              className="glass-input w-full px-5 py-3 rounded-full text-sm text-slate-600 opacity-85"
             />
           </div>
-          
-          <div className="pt-4">
-            <p className="text-sm text-gray-400">
+
+          <div className="pt-2">
+            <p className="text-xs sm:text-sm text-slate-500">
               * การแก้ไขข้อมูลส่วนตัวอยู่ระหว่างการพัฒนา หากต้องการเปลี่ยนแปลงข้อมูลกรุณาติดต่อผู้ดูแลระบบ
             </p>
           </div>

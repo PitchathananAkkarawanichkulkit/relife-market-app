@@ -40,40 +40,40 @@ export default function LocationsManager({ initialLocations }: { initialLocation
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
       
       {/* ส่วนเพิ่มจุดนัดรับใหม่ */}
       <div className="md:col-span-1">
-        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-          <h2 className="text-lg font-bold text-gray-900 mb-4">เพิ่มจุดนัดรับใหม่</h2>
+        <div className="glass-card-aqua p-6 rounded-4xl">
+          <h2 className="text-lg font-bold text-slate-900 mb-4">เพิ่มจุดนัดรับใหม่</h2>
           <form onSubmit={handleAddLocation} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">ชื่อสถานที่</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1.5">ชื่อสถานที่</label>
               <input
                 type="text"
                 required
                 value={newLocation.name}
                 onChange={(e) => setNewLocation({ ...newLocation, name: e.target.value })}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 outline-none"
+                className="glass-input w-full px-4 py-2.5 rounded-full text-sm"
                 placeholder="เช่น สนามกีฬากลาง"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">คำอธิบาย/จุดสังเกต</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1.5">คำอธิบาย/จุดสังเกต</label>
               <textarea
                 rows={3}
                 value={newLocation.description}
                 onChange={(e) => setNewLocation({ ...newLocation, description: e.target.value })}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 outline-none"
+                className="glass-input w-full px-4 py-3 rounded-3xl text-sm resize-none"
                 placeholder="เพิ่มข้อมูลจุดสังเกตเพื่อให้หาได้ง่ายขึ้น"
               />
             </div>
             <button 
               type="submit" 
               disabled={isSubmitting}
-              className="w-full bg-blue-600 text-white py-2 px-4 rounded-md font-medium hover:bg-blue-700 transition disabled:opacity-50"
+              className="glass-btn-primary w-full py-3 px-4 rounded-full font-semibold text-sm disabled:opacity-50"
             >
-              {isSubmitting ? "กำลังเพิ่ม..." : "เพิ่มสถานที่"}
+              {isSubmitting ? "กำลังเพิ่ม..." : "+ เพิ่มสถานที่"}
             </button>
           </form>
         </div>
@@ -81,43 +81,45 @@ export default function LocationsManager({ initialLocations }: { initialLocation
 
       {/* ส่วนตารางแสดงข้อมูล */}
       <div className="md:col-span-2">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-          <div className="px-6 py-4 border-b border-gray-100 bg-gray-50">
-            <h2 className="text-lg font-bold text-gray-900">รายการจุดนัดรับภายในมหาวิทยาลัย</h2>
+        <div className="glass-panel rounded-4xl overflow-hidden">
+          <div className="px-6 py-4 border-b border-white/60 bg-white/35">
+            <h2 className="text-lg font-bold text-slate-900">รายการจุดนัดรับภายในมหาวิทยาลัย</h2>
           </div>
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="bg-white border-b border-gray-100 text-sm text-gray-500">
-                <th className="px-6 py-3 font-medium">ชื่อสถานที่</th>
-                <th className="px-6 py-3 font-medium">จุดสังเกต</th>
-                <th className="px-6 py-3 font-medium text-right">การจัดการ</th>
-              </tr>
-            </thead>
-            <tbody className="text-sm text-gray-700 divide-y divide-gray-50">
-              {locations.length > 0 ? (
-                locations.map((loc) => (
-                  <tr key={loc.locationId} className="hover:bg-gray-50">
-                    <td className="px-6 py-4 font-medium text-gray-900">{loc.locationName}</td>
-                    <td className="px-6 py-4 text-gray-500">{loc.description}</td>
-                    <td className="px-6 py-4 text-right">
-                      <button 
-                        onClick={() => handleDelete(loc.locationId)}
-                        className="text-red-600 hover:underline font-medium"
-                      >
-                        ลบ
-                      </button>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-white/25 border-b border-white/60 text-sm text-slate-600">
+                  <th className="px-6 py-3.5 font-semibold">ชื่อสถานที่</th>
+                  <th className="px-6 py-3.5 font-semibold">จุดสังเกต</th>
+                  <th className="px-6 py-3.5 font-semibold text-right">การจัดการ</th>
+                </tr>
+              </thead>
+              <tbody className="text-sm text-slate-700 divide-y divide-white/50">
+                {locations.length > 0 ? (
+                  locations.map((loc) => (
+                    <tr key={loc.locationId} className="hover:bg-white/40 transition-colors">
+                      <td className="px-6 py-4 font-semibold text-slate-900">{loc.locationName}</td>
+                      <td className="px-6 py-4 text-slate-600">{loc.description}</td>
+                      <td className="px-6 py-4 text-right">
+                        <button 
+                          onClick={() => handleDelete(loc.locationId)}
+                          className="glass-btn-soft px-3.5 py-1.5 rounded-full text-xs font-semibold text-rose-600"
+                        >
+                          ลบ
+                        </button>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={3} className="px-6 py-10 text-center text-slate-500">
+                      ยังไม่มีข้อมูลจุดนัดรับ
                     </td>
                   </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan={3} className="px-6 py-8 text-center text-gray-500">
-                    ยังไม่มีข้อมูลจุดนัดรับ
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 

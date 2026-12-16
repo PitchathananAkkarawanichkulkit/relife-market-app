@@ -91,17 +91,17 @@ export default function ReportButton({
       )}
 
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
-            <div className="p-6 border-b border-gray-100 flex justify-between items-center">
-              <h2 className="text-xl font-bold text-gray-900">รายงานสินค้า</h2>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/35 backdrop-blur-md">
+          <div className="glass-panel rounded-4xl w-full max-w-md overflow-hidden">
+            <div className="p-6 border-b border-white/60 flex justify-between items-center">
+              <h2 className="text-xl font-bold text-slate-900">รายงานสินค้า</h2>
               <button
                 type="button"
                 onClick={handleClose}
-                className="text-gray-400 hover:text-gray-600 transition-colors p-1"
+                className="w-8 h-8 rounded-full glass-btn-soft text-slate-500 hover:text-slate-800 flex items-center justify-center"
               >
                 <svg
-                  className="w-5 h-5"
+                  className="w-4 h-4"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -116,16 +116,16 @@ export default function ReportButton({
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="p-6 space-y-6">
-              <div className="space-y-3">
-                <label className="block text-sm font-semibold text-gray-700">
+            <form onSubmit={handleSubmit} className="p-6 space-y-5">
+              <div className="space-y-2.5">
+                <label className="block text-sm font-semibold text-slate-700">
                   เลือกเหตุผลที่รายงาน
                 </label>
                 <div className="space-y-2">
                   {PREDEFINED_REASONS.map((r) => (
                     <label
                       key={r}
-                      className="flex items-center gap-3 p-3 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition-colors"
+                      className="flex items-center gap-3 p-3 rounded-2xl glass-pill hover:bg-white/80 cursor-pointer transition-colors"
                     >
                       <input
                         type="radio"
@@ -133,9 +133,9 @@ export default function ReportButton({
                         value={r}
                         checked={selectedReason === r}
                         onChange={(e) => setSelectedReason(e.target.value)}
-                        className="text-red-500 focus:ring-red-500 w-4 h-4 border-gray-300"
+                        className="text-rose-500 focus:ring-rose-500 w-4 h-4 border-slate-300"
                       />
-                      <span className="text-gray-700 text-sm">{r}</span>
+                      <span className="text-slate-700 text-sm">{r}</span>
                     </label>
                   ))}
                 </div>
@@ -143,13 +143,13 @@ export default function ReportButton({
 
               {selectedReason === "อื่นๆ" && (
                 <div className="space-y-2">
-                  <label className="block text-sm font-semibold text-gray-700">
+                  <label className="block text-sm font-semibold text-slate-700">
                     โปรดระบุรายละเอียดเพิ่มเติม
                   </label>
                   <textarea
                     value={customReason}
                     onChange={(e) => setCustomReason(e.target.value)}
-                    className="w-full border border-gray-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-red-500 outline-none transition-all resize-none h-24"
+                    className="glass-input w-full rounded-2xl p-3.5 text-sm resize-none h-24"
                     placeholder="อธิบายเหตุผลที่คุณรายงานสินค้านี้..."
                     required
                   />
@@ -160,14 +160,14 @@ export default function ReportButton({
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="flex-1 px-4 py-3 border border-gray-200 text-gray-700 rounded-xl font-medium hover:bg-gray-50 transition-colors"
+                  className="glass-btn-soft flex-1 px-4 py-3 rounded-full font-medium text-slate-700"
                 >
                   ยกเลิก
                 </button>
                 <button
                   type="submit"
                   disabled={!finalReason || isSubmitting}
-                  className="flex-1 px-4 py-3 bg-red-600 text-white rounded-xl font-medium hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex-1 px-4 py-3 bg-linear-to-r from-rose-500 to-pink-500 text-white rounded-full font-semibold shadow-lg hover:brightness-105 transition disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? "กำลังส่ง..." : "ส่งรายงาน"}
                 </button>

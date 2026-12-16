@@ -211,14 +211,16 @@ export default function ChatInboxClient({
   }
 
   return (
-    <ul className="divide-y divide-gray-100">
+    <ul className="divide-y divide-white/55">
       {sessions.map((chat) => {
         const unread = unreadBySession[chat.sessionId] || 0;
         return (
           <li
             key={chat.sessionId}
-            className={`transition ${
-              unread > 0 ? "bg-indigo-50/40 hover:bg-indigo-50/70" : "hover:bg-gray-50"
+            className={`transition-colors ${
+              unread > 0
+                ? "bg-violet-500/10 hover:bg-violet-500/15"
+                : "hover:bg-white/45"
             }`}
           >
             <Link
@@ -226,28 +228,28 @@ export default function ChatInboxClient({
               className="flex items-center p-4 sm:p-6 gap-4"
             >
               {/* Avatar */}
-              <div className="w-12 h-12 shrink-0 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-lg font-bold">
+              <div className="w-12 h-12 shrink-0 glass-btn-primary rounded-full flex items-center justify-center text-lg font-bold">
                 {chat.avatar}
               </div>
 
               {/* Chat Info */}
               <div className="grow min-w-0">
                 <div className="flex justify-between items-baseline mb-1">
-                  <h2 className="text-base font-semibold text-gray-900 truncate">
+                  <h2 className="text-base font-bold text-slate-900 truncate">
                     {chat.otherUser}
                   </h2>
-                  <span className="text-xs text-gray-500 whitespace-nowrap ml-2">
+                  <span className="text-xs text-slate-500 whitespace-nowrap ml-2">
                     {formatChatTime(chat.lastMessageAt)}
                   </span>
                 </div>
-                <p className="text-sm text-indigo-600 font-medium truncate mb-1">
+                <p className="text-xs sm:text-sm text-violet-700 font-semibold truncate mb-1">
                   สินค้า: {chat.productTitle}
                 </p>
                 <p
                   className={`text-sm truncate ${
                     unread > 0
-                      ? "text-gray-900 font-semibold"
-                      : "text-gray-500"
+                      ? "text-slate-900 font-semibold"
+                      : "text-slate-600"
                   }`}
                 >
                   {chat.lastSenderId === currentUserId ? "คุณ: " : ""}
@@ -257,7 +259,7 @@ export default function ChatInboxClient({
 
               {/* Unread Badge */}
               {unread > 0 && (
-                <div className="min-w-6 h-6 px-1.5 shrink-0 bg-red-500 text-white rounded-full flex items-center justify-center text-xs font-bold shadow-sm">
+                <div className="min-w-6 h-6 px-1.5 shrink-0 bg-linear-to-r from-rose-500 to-pink-500 text-white rounded-full flex items-center justify-center text-xs font-bold shadow-md">
                   {unread > 99 ? "99+" : unread}
                 </div>
               )}

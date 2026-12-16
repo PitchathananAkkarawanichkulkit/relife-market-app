@@ -122,92 +122,108 @@ export default function MyListingsPage() {
 
   return (
     <div className="max-w-5xl mx-auto">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">ประกาศสินค้าของฉัน</h1>
+      <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
+            ประกาศสินค้าของฉัน
+          </h1>
+          <p className="text-sm text-slate-600 mt-1">
+            จัดการรายการสินค้า อัปเดตสถานะการขาย หรือแก้ไขรายละเอียด
+          </p>
+        </div>
         <Link
           href="/products/create"
-          className="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition"
+          className="glass-btn-primary px-5 py-2.5 rounded-full text-sm font-semibold"
         >
           + ลงขายเพิ่ม
         </Link>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-        <table className="w-full text-left border-collapse">
-          <thead>
-            <tr className="bg-gray-50 border-b border-gray-100 text-sm text-gray-500">
-              <th className="px-6 py-4 font-medium">ชื่อสินค้า</th>
-              <th className="px-6 py-4 font-medium">ราคา</th>
-              <th className="px-6 py-4 font-medium">สถานะ</th>
-              <th className="px-6 py-4 font-medium">วันที่ลงขาย</th>
-              <th className="px-6 py-4 font-medium text-right">การจัดการ</th>
-            </tr>
-          </thead>
-          <tbody className="text-sm text-gray-700 divide-y divide-gray-50">
-            {isLoading ? (
-              <tr>
-                <td
-                  colSpan={5}
-                  className="px-6 py-12 text-center text-gray-500"
-                >
-                  กำลังโหลดข้อมูลประกาศ...
-                </td>
+      <div className="glass-panel rounded-4xl overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="bg-white/45 border-b border-white/60 text-sm text-slate-600">
+                <th className="px-6 py-4 font-semibold">ชื่อสินค้า</th>
+                <th className="px-6 py-4 font-semibold">ราคา</th>
+                <th className="px-6 py-4 font-semibold">สถานะ</th>
+                <th className="px-6 py-4 font-semibold">วันที่ลงขาย</th>
+                <th className="px-6 py-4 font-semibold text-right">การจัดการ</th>
               </tr>
-            ) : listings.length > 0 ? (
-              listings.map((item) => (
-                <tr key={item.id} className="hover:bg-gray-50 transition">
-                  <td className="px-6 py-4 font-medium text-gray-900">
-                    {item.title}
-                  </td>
-                  <td className="px-6 py-4">฿{item.price.toLocaleString()}</td>
-                  <td className="px-6 py-4">
-                    <span
-                      className={`px-2.5 py-1 rounded-full text-xs font-semibold ${item.status === "Available"
-                          ? "bg-green-100 text-green-700"
-                          : "bg-gray-200 text-gray-600"
-                        }`}
-                    >
-                      {item.status === "Available" ? "พร้อมขาย" : "ขายแล้ว"}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 text-gray-500">{item.createdAt}</td>
-                  <td className="px-6 py-4 text-right space-x-3">
-                    {/* ปุ่มจัดการ */}
-                    {item.status === "Available" && (
-                      <button
-                        onClick={() => handleMarkAsSold(item.id)}
-                        className="text-green-600 hover:underline font-medium"
-                      >
-                        ขายแล้ว
-                      </button>
-                    )}
-                    <Link
-                      href={`/products/edit/${item.id}`}
-                      className="text-blue-600 hover:underline font-medium"
-                    >
-                      แก้ไข
-                    </Link>
-                    <button
-                      onClick={() => handleDelete(item.id)}
-                      className="text-red-600 hover:underline font-medium"
-                    >
-                      ลบ
-                    </button>
+            </thead>
+            <tbody className="text-sm text-slate-700 divide-y divide-white/50">
+              {isLoading ? (
+                <tr>
+                  <td
+                    colSpan={5}
+                    className="px-6 py-12 text-center text-slate-500"
+                  >
+                    กำลังโหลดข้อมูลประกาศ...
                   </td>
                 </tr>
-              ))
-            ) : (
-              <tr>
-                <td
-                  colSpan={5}
-                  className="px-6 py-12 text-center text-gray-500"
-                >
-                  คุณยังไม่มีประกาศสินค้า
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
+              ) : listings.length > 0 ? (
+                listings.map((item) => (
+                  <tr
+                    key={item.id}
+                    className="hover:bg-white/45 transition-colors"
+                  >
+                    <td className="px-6 py-4 font-semibold text-slate-900">
+                      {item.title}
+                    </td>
+                    <td className="px-6 py-4 font-bold text-violet-700">
+                      ฿{item.price.toLocaleString()}
+                    </td>
+                    <td className="px-6 py-4">
+                      <span
+                        className={`px-3 py-1 rounded-full text-xs font-semibold border border-white/70 ${
+                          item.status === "Available"
+                            ? "bg-teal-400/20 text-teal-800"
+                            : "bg-slate-200/70 text-slate-600"
+                        }`}
+                      >
+                        {item.status === "Available" ? "● พร้อมขาย" : "ขายแล้ว"}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-slate-500">
+                      {item.createdAt}
+                    </td>
+                    <td className="px-6 py-4 text-right space-x-2 whitespace-nowrap">
+                      {item.status === "Available" && (
+                        <button
+                          onClick={() => handleMarkAsSold(item.id)}
+                          className="glass-btn-soft px-3 py-1.5 rounded-full text-xs font-semibold text-teal-700"
+                        >
+                          ขายแล้ว
+                        </button>
+                      )}
+                      <Link
+                        href={`/products/edit/${item.id}`}
+                        className="glass-btn-soft inline-block px-3 py-1.5 rounded-full text-xs font-semibold text-violet-700"
+                      >
+                        แก้ไข
+                      </Link>
+                      <button
+                        onClick={() => handleDelete(item.id)}
+                        className="glass-btn-soft px-3 py-1.5 rounded-full text-xs font-semibold text-rose-600"
+                      >
+                        ลบ
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td
+                    colSpan={5}
+                    className="px-6 py-12 text-center text-slate-500"
+                  >
+                    คุณยังไม่มีประกาศสินค้า
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

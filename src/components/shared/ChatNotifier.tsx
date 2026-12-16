@@ -227,26 +227,25 @@ export default function ChatNotifier({ userId }: ChatNotifierProps) {
     <>
       <Link
         href="/chat"
-        className="relative text-slate-600 hover:text-indigo-600 transition-colors group inline-flex items-center gap-1.5"
+        className="relative px-3.5 py-2 rounded-full text-slate-700 hover:text-violet-700 hover:bg-white/65 transition-all inline-flex items-center gap-1.5"
       >
         <span>ข้อความ</span>
         {unreadCount > 0 && (
-          <span className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 text-[11px] font-bold text-white bg-red-500 rounded-full shadow-sm animate-pulse">
+          <span className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 text-[11px] font-bold text-white bg-linear-to-r from-rose-500 to-pink-500 rounded-full shadow-md animate-pulse">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         )}
-        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-indigo-600 transition-all group-hover:w-full"></span>
       </Link>
 
-      {/* กล่องแจ้งเตือน Toast มุมขวาล่างเมื่อมีคนทักแชทมา */}
+      {/* กล่องแจ้งเตือน Toast สไตล์ Liquid Glass มุมขวาล่าง */}
       {toasts.length > 0 && (
         <div className="fixed bottom-5 right-5 z-60 flex flex-col gap-3 w-80 max-w-[calc(100vw-2rem)]">
           {toasts.map((toast) => (
             <div
               key={toast.id}
-              className="bg-white border border-indigo-100 rounded-2xl shadow-[0_12px_40px_rgba(79,70,229,0.18)] p-4 flex items-start gap-3"
+              className="glass-panel rounded-3xl p-4 flex items-start gap-3 border-white/80"
             >
-              <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 font-bold flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-full glass-btn-primary font-bold flex items-center justify-center shrink-0 text-base">
                 💬
               </div>
               <Link
@@ -254,10 +253,10 @@ export default function ChatNotifier({ userId }: ChatNotifierProps) {
                 onClick={() => dismissToast(toast.id)}
                 className="grow min-w-0"
               >
-                <p className="text-xs font-semibold text-indigo-600 truncate">
+                <p className="text-xs font-semibold text-violet-700 truncate">
                   {toast.senderName} ทักแชทมา
                 </p>
-                <p className="text-xs text-slate-400 truncate">
+                <p className="text-xs text-slate-500 truncate">
                   สินค้า: {toast.productTitle}
                 </p>
                 <p className="text-sm text-slate-800 font-medium line-clamp-2 mt-1">
@@ -268,7 +267,7 @@ export default function ChatNotifier({ userId }: ChatNotifierProps) {
                 type="button"
                 aria-label="ปิดการแจ้งเตือน"
                 onClick={() => dismissToast(toast.id)}
-                className="text-slate-400 hover:text-slate-600 p-1 shrink-0"
+                className="w-7 h-7 rounded-full glass-btn-soft text-slate-500 hover:text-slate-800 flex items-center justify-center text-xs shrink-0"
               >
                 ✕
               </button>
