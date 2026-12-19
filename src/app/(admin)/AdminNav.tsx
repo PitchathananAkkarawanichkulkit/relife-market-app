@@ -4,21 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const adminLinks = [
-  {
-    href: "/dashboard",
-    label: "ภาพรวม & รายงาน",
-    icon: "📊",
-  },
-  {
-    href: "/users",
-    label: "จัดการผู้ใช้งาน",
-    icon: "👥",
-  },
-  {
-    href: "/locations",
-    label: "จัดการจุดนัดรับ",
-    icon: "📍",
-  },
+  { href: "/dashboard", label: "ภาพรวม & รายงาน" },
+  { href: "/users", label: "จัดการผู้ใช้งาน" },
+  { href: "/locations", label: "จัดการจุดนัดรับ" },
 ];
 
 export default function AdminNav() {
@@ -27,7 +15,7 @@ export default function AdminNav() {
   return (
     <nav
       aria-label="เมนูผู้ดูแลระบบ"
-      className="glass-tabs flex flex-wrap items-center gap-1.5 p-1.5 rounded-full"
+      className="flex flex-wrap items-center gap-2"
     >
       {adminLinks.map((item) => {
         const isActive =
@@ -37,17 +25,13 @@ export default function AdminNav() {
           <Link
             key={item.href}
             href={item.href}
-            className={`relative flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-all ${
+            className={`brutal-btn-sm px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold ${
               isActive
-                ? "glass-btn-soft text-violet-700"
-                : "text-slate-600 hover:text-violet-700 hover:bg-white/45"
+                ? "brutal-btn-yellow"
+                : "brutal-btn-white text-[#0f172a]"
             }`}
           >
-            <span>{item.icon}</span>
-            <span>{item.label}</span>
-            {isActive && (
-              <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-violet-500"></span>
-            )}
+            {item.label}
           </Link>
         );
       })}

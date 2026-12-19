@@ -226,21 +226,24 @@ export default function CreateProductPage() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto glass-panel p-6 md:p-10 rounded-[2.25rem]">
-      <div className="mb-8">
-        <span className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold text-violet-700 mb-3">
-          ✨ AI Smart Listing
-        </span>
-        <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-          <span className="bg-linear-to-r from-violet-700 via-indigo-600 to-teal-600 bg-clip-text text-transparent">
-            ลงขายสินค้าด้วย AI
+    <div className="max-w-2xl mx-auto space-y-6">
+      <section className="brutal-card-blue rounded-3xl p-6 sm:p-7 flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-1.5">
+          <span className="inline-block brutal-pill-yellow rounded-full px-3.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider">
+            SMART LISTING
           </span>
-        </h1>
-      </div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            ลงขายสินค้าใหม่
+          </h1>
+          <p className="text-xs sm:text-sm text-white/90">
+            อัปโหลดรูปสินค้า ระบบ AI จะช่วยร่างชื่อและคำอธิบายให้ทันที
+          </p>
+        </div>
+      </section>
 
-      <div className="space-y-6">
-        {/* ส่วนอัปโหลดรูปภาพสไตล์ Aqua Liquid Glass */}
-        <div className="glass-card-aqua border-dashed border-2 border-white/85 rounded-4xl p-8 text-center transition-all hover:brightness-[1.02] cursor-pointer relative group">
+      <div className="brutal-panel p-6 sm:p-8 rounded-3xl space-y-6">
+        {/* ส่วนอัปโหลดรูปภาพ */}
+        <div className="border-2 border-dashed border-[#0f172a] rounded-3xl p-6 sm:p-8 text-center bg-[#fffbeb] hover:bg-[#fef3c7] transition-colors cursor-pointer relative">
           <input
             type="file"
             accept="image/jpeg, image/png, image/webp"
@@ -250,30 +253,32 @@ export default function CreateProductPage() {
           />
           {imagePreview ? (
             <div className="flex flex-col items-center w-full">
-              <div className="relative h-52 w-full mb-4">
+              <div className="relative h-56 w-full mb-3.5">
                 <Image
                   src={imagePreview}
                   alt="Preview"
                   fill
                   unoptimized
-                  className="object-cover rounded-3xl border border-white/80 shadow-md"
+                  className="object-cover rounded-2xl border-2 border-[#0f172a]"
                 />
               </div>
-              <span className="glass-btn-soft text-violet-700 font-semibold text-sm px-5 py-2 rounded-full">
+              <span className="brutal-btn-sm brutal-btn-white text-xs font-extrabold px-4 py-1.5 rounded-full">
                 เปลี่ยนรูปภาพ
               </span>
             </div>
           ) : (
-            <div className="text-slate-600 flex flex-col items-center gap-3">
-              <div className="w-16 h-16 glass-btn-soft rounded-full flex items-center justify-center mb-1">
-                <span className="text-2xl">📸</span>
+            <div className="text-[#475569] flex flex-col items-center gap-3">
+              <div className="w-14 h-14 rounded-full bg-[#FFB800] border-2 border-[#0f172a] shadow-[3px_3px_0_#0f172a] text-[#0f172a] flex items-center justify-center">
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
               </div>
               <div>
-                <p className="font-bold text-lg text-slate-900">
-                  อัปโหลดรูปภาพสินค้า
+                <p className="font-extrabold text-sm text-[#0f172a]">
+                  คลิกเพื่ออัปโหลดรูปภาพสินค้า
                 </p>
-                <p className="text-sm mt-1 text-slate-600">
-                  ให้ AI ช่วยวิเคราะห์และเขียนรายละเอียดให้คุณอัตโนมัติ
+                <p className="text-xs mt-0.5 text-[#64748b]">
+                  รองรับ JPG, PNG, WEBP
                 </p>
               </div>
             </div>
@@ -281,49 +286,49 @@ export default function CreateProductPage() {
         </div>
 
         {isAnalyzing && (
-          <div className="p-4 glass-pill text-violet-800 rounded-2xl flex items-center gap-3 font-medium">
-            <div className="w-5 h-5 border-2 border-violet-600 border-t-transparent rounded-full animate-spin"></div>
-            กำลังให้ AI ช่วยคิดชื่อและคำอธิบายสินค้า...
+          <div className="p-3.5 bg-[#eff6ff] border-2 border-[#0f172a] text-[#0057E7] rounded-2xl flex items-center gap-3 text-sm font-extrabold">
+            <div className="w-4 h-4 border-2 border-[#0057E7] border-t-transparent rounded-full animate-spin shrink-0"></div>
+            <span>กำลังวิเคราะห์รูปภาพและร่างข้อมูลสินค้า...</span>
           </div>
         )}
 
         {aiWarning && (
-          <div className="p-4 bg-amber-400/20 text-amber-900 rounded-2xl border border-amber-300/70 text-sm font-medium">
-            ⚠️ {aiWarning}
+          <div className="p-3.5 bg-[#fffbeb] text-[#92400e] rounded-2xl border-2 border-[#0f172a] text-xs sm:text-sm font-semibold">
+            {aiWarning}
           </div>
         )}
 
         {/* แบบฟอร์มกรอกข้อมูล */}
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">
-              ชื่อสินค้า (AI แนะนำ)
+            <label className="block text-xs font-extrabold text-[#0f172a] mb-1.5">
+              ชื่อสินค้า
             </label>
             <input
               type="text"
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="glass-input w-full px-5 py-3 rounded-full text-sm"
+              className="brutal-input w-full px-4 py-2.5 rounded-full text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">
-              รายละเอียดสินค้า (AI แนะนำ)
+            <label className="block text-xs font-extrabold text-[#0f172a] mb-1.5">
+              รายละเอียดสินค้า
             </label>
             <textarea
               required
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={4}
-              className="glass-input w-full px-5 py-3.5 rounded-3xl text-sm resize-none"
+              className="brutal-input w-full px-4 py-3 rounded-2xl text-sm resize-none"
             />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-extrabold text-[#0f172a] mb-1.5">
                 ราคา (บาท)
               </label>
               <input
@@ -332,12 +337,12 @@ export default function CreateProductPage() {
                 min="0"
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
-                className="glass-input w-full px-5 py-3 rounded-full text-sm"
+                className="brutal-input w-full px-4 py-2.5 rounded-full text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-extrabold text-[#0f172a] mb-1.5">
                 หมวดหมู่
               </label>
               <select
@@ -345,12 +350,12 @@ export default function CreateProductPage() {
                 disabled={isLoadingOptions}
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="glass-input w-full px-5 py-3 rounded-full text-sm disabled:opacity-60"
+                className="brutal-input w-full px-4 py-2.5 rounded-full text-sm disabled:opacity-60"
               >
                 <option value="">
                   {isLoadingOptions
                     ? "กำลังโหลดหมวดหมู่..."
-                    : "-- เลือกหมวดหมู่ --"}
+                    : "เลือกหมวดหมู่"}
                 </option>
                 {categories.map((cat) => (
                   <option key={cat.categoryId} value={String(cat.categoryId)}>
@@ -361,20 +366,20 @@ export default function CreateProductPage() {
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-slate-700 mb-1.5">
-                จุดนัดรับ (ภายในมหาวิทยาลัย)
+              <label className="block text-xs font-extrabold text-[#0f172a] mb-1.5">
+                จุดนัดรับภายในมหาวิทยาลัย
               </label>
               <select
                 required
                 disabled={isLoadingOptions}
                 value={locationId}
                 onChange={(e) => setLocationId(e.target.value)}
-                className="glass-input w-full px-5 py-3 rounded-full text-sm disabled:opacity-60"
+                className="brutal-input w-full px-4 py-2.5 rounded-full text-sm disabled:opacity-60"
               >
                 <option value="">
                   {isLoadingOptions
                     ? "กำลังโหลดจุดนัดรับ..."
-                    : "-- เลือกจุดนัดรับ --"}
+                    : "เลือกจุดนัดรับ"}
                 </option>
                 {locations.map((loc) => (
                   <option key={loc.locationId} value={String(loc.locationId)}>
@@ -389,7 +394,7 @@ export default function CreateProductPage() {
           <button
             type="submit"
             disabled={isSubmitting || isAnalyzing || isLoadingOptions}
-            className="glass-btn-primary w-full mt-4 py-4 px-5 rounded-full font-semibold disabled:opacity-50"
+            className="brutal-btn brutal-btn-yellow w-full mt-2 py-3.5 px-4 rounded-full text-sm sm:text-base font-extrabold"
           >
             {isSubmitting ? "กำลังบันทึก..." : "ยืนยันการลงขาย"}
           </button>

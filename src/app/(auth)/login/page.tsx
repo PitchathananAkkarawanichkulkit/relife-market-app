@@ -118,37 +118,39 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto mt-10 mb-12 glass-panel p-8 sm:p-10 rounded-[2.25rem]">
-      <div className="text-center mb-8">
-        <span className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold text-violet-700 mb-3">
-          ✦ Welcome Back
+    <div className="max-w-md mx-auto mt-6 mb-10 brutal-panel p-6 sm:p-8 rounded-3xl">
+      <div className="mb-6 flex items-center gap-3">
+        <span className="w-10 h-10 rounded-full bg-[#FFB800] border-2 border-[#0f172a] shadow-[2px_2px_0_#0f172a] flex items-center justify-center shrink-0 text-xs font-extrabold text-[#0f172a]">
+          RL
         </span>
-        <h1 className="text-3xl font-bold text-slate-900 mb-2 tracking-tight">
-          เข้าสู่ระบบ
-        </h1>
-        <p className="text-slate-600 text-sm">
-          เข้าสู่ระบบหรือสมัครสมาชิกเพื่อเริ่มต้นซื้อขายสินค้ามือสอง
-        </p>
+        <div>
+          <h1 className="text-2xl font-extrabold text-[#0f172a] tracking-tight">
+            เข้าสู่ระบบ
+          </h1>
+          <p className="text-[#475569] text-xs mt-0.5">
+            เข้าสู่ระบบเพื่อซื้อขายและพูดคุยใน ReLife Market
+          </p>
+        </div>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <input type="hidden" name="redirectedFrom" value={redirectedFrom} />
 
         {successMsg && (
-          <div className="p-3.5 bg-emerald-500/15 text-emerald-800 border border-emerald-300/60 text-sm rounded-2xl text-center font-medium">
+          <div className="p-3.5 bg-[#d8f5ec] text-[#0f766e] border-2 border-[#0f172a] text-sm font-semibold rounded-2xl">
             {successMsg}
           </div>
         )}
 
         {errorMsg && (
-          <div className="p-3.5 bg-rose-500/15 text-rose-700 border border-rose-300/60 text-sm rounded-2xl text-center font-medium space-y-2">
+          <div className="p-3.5 bg-[#fff1f2] text-[#be123c] border-2 border-[#0f172a] text-sm font-semibold rounded-2xl space-y-2">
             <p>{errorMsg}</p>
             {unconfirmedEmail && (
               <button
                 type="button"
                 onClick={handleResendConfirmation}
                 disabled={isResending}
-                className="glass-btn-soft px-4 py-1.5 rounded-full text-xs font-semibold text-violet-700 disabled:opacity-60"
+                className="brutal-btn-sm brutal-btn-white px-3.5 py-1.5 rounded-full text-xs font-extrabold"
               >
                 {isResending
                   ? "กำลังส่งอีเมล..."
@@ -159,26 +161,26 @@ export default function LoginPage() {
         )}
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">
-            อีเมล (Email)
+          <label className="block text-xs font-extrabold text-[#0f172a] mb-1.5">
+            อีเมล
           </label>
           <input
             type="email"
             name="email"
             required
-            className="glass-input w-full px-5 py-3 rounded-full text-sm"
+            className="brutal-input w-full px-4 py-2.5 rounded-full text-sm"
             placeholder="student@university.ac.th"
           />
         </div>
 
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="block text-sm font-medium text-slate-700">
-              รหัสผ่าน (Password)
+            <label className="block text-xs font-extrabold text-[#0f172a]">
+              รหัสผ่าน
             </label>
             <Link
               href="/forgot-password"
-              className="text-xs font-semibold text-violet-700 hover:text-violet-800 hover:underline transition-colors"
+              className="text-xs font-bold text-[#0057E7] hover:underline"
             >
               ลืมรหัสผ่าน?
             </Link>
@@ -187,7 +189,7 @@ export default function LoginPage() {
             type="password"
             name="password"
             required
-            className="glass-input w-full px-5 py-3 rounded-full text-sm"
+            className="brutal-input w-full px-4 py-2.5 rounded-full text-sm"
             placeholder="รหัสผ่าน"
           />
         </div>
@@ -195,16 +197,16 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={isLoading}
-          className="glass-btn-primary w-full py-3.5 px-5 rounded-full font-semibold disabled:opacity-50 mt-2"
+          className="brutal-btn brutal-btn-yellow w-full py-3 px-4 rounded-full text-sm font-extrabold mt-2"
         >
-          {isLoading ? "กำลังเข้าสู่ระบบ..." : "เข้าสู่ระบบ (Login)"}
+          {isLoading ? "กำลังเข้าสู่ระบบ..." : "เข้าสู่ระบบ"}
         </button>
       </form>
 
       <div className="mt-6">
         <div className="relative flex items-center justify-center my-5">
-          <div className="w-full border-t border-white/75"></div>
-          <span className="glass-pill px-4 py-1 rounded-full text-xs text-slate-500 absolute">
+          <div className="w-full border-t-2 border-[#e2e8f0]"></div>
+          <span className="bg-white px-3 text-xs font-bold text-[#64748b] absolute">
             หรือ
           </span>
         </div>
@@ -212,9 +214,9 @@ export default function LoginPage() {
         <button
           type="button"
           onClick={handleGoogleLogin}
-          className="glass-btn-soft mt-4 w-full flex items-center justify-center gap-3 py-3 px-4 rounded-full font-semibold text-slate-800"
+          className="brutal-btn-sm brutal-btn-white w-full flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-full text-sm font-extrabold"
         >
-          <svg className="w-5 h-5" viewBox="0 0 24 24">
+          <svg className="w-4 h-4" viewBox="0 0 24 24">
             <path
               d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
               fill="#4285F4"
@@ -236,13 +238,13 @@ export default function LoginPage() {
         </button>
       </div>
 
-      <div className="mt-8 text-center text-sm text-slate-600">
+      <div className="mt-7 pt-5 border-t border-[#e2e8f0] text-center text-sm text-[#475569]">
         ยังไม่มีบัญชีสมาชิก?{" "}
         <Link
           href="/register"
-          className="text-violet-700 hover:text-violet-800 hover:underline font-semibold transition-colors"
+          className="text-[#0057E7] hover:underline font-extrabold"
         >
-          สมัครสมาชิกที่นี่
+          สมัครสมาชิก
         </Link>
       </div>
     </div>

@@ -38,41 +38,45 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto mt-10 mb-12 glass-panel p-8 sm:p-10 rounded-[2.25rem]">
-      <div className="text-center mb-8">
-        <span className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold text-violet-700 mb-3">
-          🔑 Password Recovery
+    <div className="max-w-md mx-auto mt-6 mb-10 brutal-panel p-6 sm:p-8 rounded-3xl">
+      <div className="mb-6 flex items-center gap-3">
+        <span className="w-10 h-10 rounded-full bg-[#FFB800] border-2 border-[#0f172a] shadow-[2px_2px_0_#0f172a] text-[#0f172a] flex items-center justify-center shrink-0">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+          </svg>
         </span>
-        <h1 className="text-3xl font-bold text-slate-900 mb-2 tracking-tight">
-          ลืมรหัสผ่าน
-        </h1>
-        <p className="text-slate-600 text-sm">
-          กรอกอีเมลที่ใช้สมัครสมาชิก ระบบจะส่งลิงก์สำหรับตั้งรหัสผ่านใหม่ไปให้ทางอีเมล
-        </p>
+        <div>
+          <h1 className="text-2xl font-extrabold text-[#0f172a] tracking-tight">
+            ลืมรหัสผ่าน
+          </h1>
+          <p className="text-[#475569] text-xs mt-0.5">
+            กรอกอีเมลเพื่อรับลิงก์ตั้งรหัสผ่านใหม่ทางอีเมล
+          </p>
+        </div>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         {successMsg && (
-          <div className="p-4 bg-emerald-500/15 text-emerald-800 border border-emerald-300/60 text-sm rounded-2xl text-center font-medium">
+          <div className="p-3.5 bg-[#d8f5ec] text-[#0f766e] border-2 border-[#0f172a] text-sm font-semibold rounded-2xl">
             {successMsg}
           </div>
         )}
 
         {errorMsg && (
-          <div className="p-3.5 bg-rose-500/15 text-rose-700 border border-rose-300/60 text-sm rounded-2xl text-center font-medium">
+          <div className="p-3.5 bg-[#fff1f2] text-[#be123c] border-2 border-[#0f172a] text-sm font-semibold rounded-2xl">
             {errorMsg}
           </div>
         )}
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">
+          <label className="block text-xs font-extrabold text-[#0f172a] mb-1.5">
             อีเมลที่ใช้สมัครสมาชิก
           </label>
           <input
             type="email"
             name="email"
             required
-            className="glass-input w-full px-5 py-3 rounded-full text-sm"
+            className="brutal-input w-full px-4 py-2.5 rounded-full text-sm"
             placeholder="student@university.ac.th"
           />
         </div>
@@ -80,17 +84,17 @@ export default function ForgotPasswordPage() {
         <button
           type="submit"
           disabled={isLoading}
-          className="glass-btn-primary w-full py-3.5 px-5 rounded-full font-semibold disabled:opacity-50 mt-2"
+          className="brutal-btn brutal-btn-blue w-full py-3 px-4 rounded-full text-sm font-extrabold mt-2"
         >
           {isLoading ? "กำลังส่งลิงก์รีเซ็ต..." : "ส่งลิงก์ตั้งรหัสผ่านใหม่"}
         </button>
       </form>
 
-      <div className="mt-8 text-center text-sm text-slate-600">
+      <div className="mt-7 pt-5 border-t border-[#e2e8f0] text-center text-sm text-[#475569]">
         จำรหัสผ่านได้แล้ว?{" "}
         <Link
           href="/login"
-          className="text-violet-700 hover:text-violet-800 hover:underline font-semibold transition-colors"
+          className="text-[#0057E7] hover:underline font-extrabold"
         >
           กลับไปหน้าเข้าสู่ระบบ
         </Link>

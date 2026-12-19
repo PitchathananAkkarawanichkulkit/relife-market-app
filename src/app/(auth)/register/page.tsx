@@ -84,79 +84,83 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto mt-8 mb-12 glass-panel p-8 sm:p-10 rounded-[2.25rem]">
-      <div className="text-center mb-8">
-        <span className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold text-teal-700 mb-3">
-          ✦ Join ReLife Market
+    <div className="max-w-md mx-auto mt-6 mb-10 brutal-panel p-6 sm:p-8 rounded-3xl">
+      <div className="mb-6 flex items-center gap-3">
+        <span className="w-10 h-10 rounded-full bg-[#0057E7] border-2 border-[#0f172a] shadow-[2px_2px_0_#0f172a] text-white flex items-center justify-center shrink-0">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+          </svg>
         </span>
-        <h1 className="text-3xl font-bold text-slate-900 mb-2 tracking-tight">
-          สมัครสมาชิกใหม่
-        </h1>
-        <p className="text-slate-600 text-sm">
-          เข้าร่วมชุมชน ReLife Market มหาวิทยาลัยของเรา
-        </p>
+        <div>
+          <h1 className="text-2xl font-extrabold text-[#0f172a] tracking-tight">
+            สมัครสมาชิก
+          </h1>
+          <p className="text-[#475569] text-xs mt-0.5">
+            สร้างบัญชี ReLife Market สำหรับนักศึกษามหาวิทยาลัย
+          </p>
+        </div>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         {errorMsg && (
-          <div className="p-3.5 bg-rose-500/15 text-rose-700 border border-rose-300/60 text-sm rounded-2xl text-center font-medium">
+          <div className="p-3.5 bg-[#fff1f2] text-[#be123c] border-2 border-[#0f172a] text-sm font-semibold rounded-2xl">
             {errorMsg}
           </div>
         )}
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">
-            ชื่อ-นามสกุล / ชื่อแสดงผล
+          <label className="block text-xs font-extrabold text-[#0f172a] mb-1.5">
+            ชื่อแสดงผล
           </label>
           <input
             type="text"
             name="name"
             required
-            className="glass-input w-full px-5 py-3 rounded-full text-sm"
+            className="brutal-input w-full px-4 py-2.5 rounded-full text-sm"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">
+          <label className="block text-xs font-extrabold text-[#0f172a] mb-1.5">
             อีเมลมหาวิทยาลัย
           </label>
           <input
             type="email"
             name="email"
             required
-            className="glass-input w-full px-5 py-3 rounded-full text-sm"
+            className="brutal-input w-full px-4 py-2.5 rounded-full text-sm"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">
-            รหัสผ่าน
+          <label className="block text-xs font-extrabold text-[#0f172a] mb-1.5">
+            รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)
           </label>
           <input
             type="password"
             name="password"
             required
             minLength={6}
-            className="glass-input w-full px-5 py-3 rounded-full text-sm"
+            className="brutal-input w-full px-4 py-2.5 rounded-full text-sm"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">
+          <label className="block text-xs font-extrabold text-[#0f172a] mb-1.5">
             ยืนยันรหัสผ่าน
           </label>
           <input
             type="password"
             name="confirmPassword"
             required
-            className="glass-input w-full px-5 py-3 rounded-full text-sm"
+            className="brutal-input w-full px-4 py-2.5 rounded-full text-sm"
           />
         </div>
 
         <button
           type="submit"
           disabled={isLoading}
-          className="glass-btn-primary w-full py-3.5 px-5 rounded-full font-semibold mt-4 disabled:opacity-50"
+          className="brutal-btn brutal-btn-blue w-full py-3 px-4 rounded-full text-sm font-extrabold mt-2"
         >
           {isLoading ? "กำลังสร้างบัญชี..." : "สมัครสมาชิก"}
         </button>
@@ -164,8 +168,8 @@ export default function RegisterPage() {
 
       <div className="mt-6">
         <div className="relative flex items-center justify-center my-5">
-          <div className="w-full border-t border-white/75"></div>
-          <span className="glass-pill px-4 py-1 rounded-full text-xs text-slate-500 absolute">
+          <div className="w-full border-t-2 border-[#e2e8f0]"></div>
+          <span className="bg-white px-3 text-xs font-bold text-[#64748b] absolute">
             หรือ
           </span>
         </div>
@@ -173,9 +177,9 @@ export default function RegisterPage() {
         <button
           type="button"
           onClick={handleGoogleLogin}
-          className="glass-btn-soft mt-4 w-full flex items-center justify-center gap-3 py-3 px-4 rounded-full font-semibold text-slate-800"
+          className="brutal-btn-sm brutal-btn-white w-full flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-full text-sm font-extrabold"
         >
-          <svg className="w-5 h-5" viewBox="0 0 24 24">
+          <svg className="w-4 h-4" viewBox="0 0 24 24">
             <path
               d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
               fill="#4285F4"
@@ -197,13 +201,13 @@ export default function RegisterPage() {
         </button>
       </div>
 
-      <div className="mt-8 text-center text-sm text-slate-600">
+      <div className="mt-7 pt-5 border-t border-[#e2e8f0] text-center text-sm text-[#475569]">
         มีบัญชีสมาชิกอยู่แล้ว?{" "}
         <Link
           href="/login"
-          className="text-violet-700 hover:text-violet-800 hover:underline font-semibold transition-colors"
+          className="text-[#0057E7] hover:underline font-extrabold"
         >
-          เข้าสู่ระบบที่นี่
+          เข้าสู่ระบบ
         </Link>
       </div>
     </div>

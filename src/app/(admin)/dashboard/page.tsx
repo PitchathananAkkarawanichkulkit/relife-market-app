@@ -64,36 +64,56 @@ export default async function AdminDashboardPage() {
   });
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
-      <h1 className="text-2xl font-bold text-slate-900">
-        Dashboard ผู้ดูแลระบบ
-      </h1>
-
-      {/* Summary Cards */}
+    <div className="space-y-6">
+      {/* การ์ดสถิติ 3 ช่องสไตล์ Neo-Brutalist */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="glass-card-aqua p-6 rounded-4xl flex flex-col">
-          <span className="text-slate-700 text-sm font-semibold">
-            ผู้ใช้งานทั้งหมด
-          </span>
-          <span className="text-4xl font-extrabold text-violet-700 mt-2">
+        <div className="brutal-card rounded-3xl p-6 space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-extrabold text-[#475569]">
+              ผู้ใช้งานทั้งหมด
+            </span>
+            <span className="brutal-pill text-[11px] font-extrabold text-[#0057E7] px-3 py-0.5 rounded-full">
+              USERS
+            </span>
+          </div>
+          <p className="text-4xl font-extrabold text-brand-gradient">
             {stats.totalUsers}
-          </span>
+          </p>
+          <p className="text-xs text-[#64748b]">บัญชีสมาชิกในระบบ</p>
         </div>
-        <div className="glass-card p-6 rounded-4xl flex flex-col">
-          <span className="text-slate-600 text-sm font-semibold">
-            สินค้าที่กำลังลงขาย
-          </span>
-          <span className="text-4xl font-extrabold text-teal-600 mt-2">
+
+        <div className="brutal-card-yellow rounded-3xl p-6 space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-extrabold text-[#0f172a]">
+              สินค้าที่กำลังลงขาย
+            </span>
+            <span className="bg-white border-2 border-[#0f172a] text-[11px] font-extrabold px-3 py-0.5 rounded-full">
+              ACTIVE
+            </span>
+          </div>
+          <p className="text-4xl font-extrabold text-[#0f172a]">
             {stats.activeProducts}
-          </span>
+          </p>
+          <p className="text-xs text-[#0f172a]/80 font-semibold">
+            ประกาศพร้อมขายปัจจุบัน
+          </p>
         </div>
-        <div className="glass-card-iridescent p-6 rounded-4xl flex flex-col">
-          <span className="text-slate-700 text-sm font-semibold">
-            รายงานรอการตรวจสอบ
-          </span>
-          <span className="text-4xl font-extrabold text-rose-600 mt-2">
+
+        <div className="brutal-card-danger rounded-3xl p-6 space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-extrabold text-[#9f1239]">
+              รายงานรอตรวจสอบ
+            </span>
+            <span className="bg-[#ef4444] text-white border-2 border-[#0f172a] text-[11px] font-extrabold px-3 py-0.5 rounded-full">
+              ALERTS
+            </span>
+          </div>
+          <p className="text-4xl font-extrabold text-[#be123c]">
             {stats.reportedItems}
-          </span>
+          </p>
+          <p className="text-xs text-[#9f1239]/80 font-semibold">
+            รายการแจ้งปัญหาจากผู้ใช้
+          </p>
         </div>
       </div>
 

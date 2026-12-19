@@ -72,13 +72,13 @@ export default function ProductFilters({
   return (
     <form
       onSubmit={handleSubmit}
-      className="glass-card-aqua p-4 sm:p-5 rounded-4xl mb-8 space-y-4"
+      className="brutal-card-yellow p-4 sm:p-5 rounded-3xl space-y-3.5"
     >
-      <div className="flex flex-col sm:flex-row gap-3">
-        {/* ช่องค้นหา Pill ขาวขุ่นอ้างอิง Search projects... */}
+      {/* แถวบน: ช่องค้นหา + ปุ่มค้นหา */}
+      <div className="flex flex-col sm:flex-row gap-2.5">
         <div className="relative grow">
           <svg
-            className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-4 h-4 text-[#64748b] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -86,7 +86,7 @@ export default function ProductFilters({
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
-              strokeWidth={2}
+              strokeWidth={2.2}
               d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"
             />
           </svg>
@@ -95,21 +95,21 @@ export default function ProductFilters({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="ค้นหาชื่อสินค้า หรือรายละเอียด..."
-            className="glass-input w-full pl-12 pr-5 py-3 rounded-full text-sm placeholder:text-slate-400"
+            className="brutal-input w-full pl-11 pr-4 py-2.5 rounded-full text-sm"
           />
         </div>
 
         <button
           type="submit"
           disabled={isPending}
-          className="glass-btn-primary px-7 py-3 text-sm font-semibold rounded-full disabled:opacity-60 shrink-0"
+          className="brutal-btn-sm brutal-btn-yellow px-7 py-2.5 text-sm font-extrabold rounded-full shrink-0"
         >
           {isPending ? "กำลังค้นหา..." : "ค้นหา"}
         </button>
       </div>
 
-      {/* ตัวกรองหมวดหมู่ จุดนัดรับ และเรียงลำดับ */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+      {/* แถวล่าง: ตัวกรอง 3 ช่อง */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center">
         <select
           aria-label="กรองตามหมวดหมู่"
           value={category}
@@ -118,7 +118,7 @@ export default function ProductFilters({
             setCategory(val);
             applyFilters({ q: query, category: val, location, sort });
           }}
-          className="glass-input w-full px-4 py-2.5 rounded-full text-sm text-slate-700"
+          className="brutal-input w-full px-4 py-2.5 rounded-full text-sm font-semibold text-[#0f172a]"
         >
           <option value="">หมวดหมู่ทั้งหมด</option>
           {categories.map((cat) => (
@@ -136,7 +136,7 @@ export default function ProductFilters({
             setLocation(val);
             applyFilters({ q: query, category, location: val, sort });
           }}
-          className="glass-input w-full px-4 py-2.5 rounded-full text-sm text-slate-700"
+          className="brutal-input w-full px-4 py-2.5 rounded-full text-sm font-semibold text-[#0f172a]"
         >
           <option value="">จุดนัดรับทั้งหมด</option>
           {locations.map((loc) => (
@@ -155,7 +155,7 @@ export default function ProductFilters({
               setSort(val);
               applyFilters({ q: query, category, location, sort: val });
             }}
-            className="glass-input w-full px-4 py-2.5 rounded-full text-sm text-slate-700"
+            className="brutal-input w-full px-4 py-2.5 rounded-full text-sm font-semibold text-[#0f172a]"
           >
             <option value="newest">เรียงตาม: ลงขายล่าสุด</option>
             <option value="price_asc">เรียงตาม: ราคาต่ำ → สูง</option>
@@ -167,7 +167,7 @@ export default function ProductFilters({
               type="button"
               onClick={handleReset}
               disabled={isPending}
-              className="glass-btn-soft px-4 py-2.5 text-sm font-medium text-slate-700 rounded-full whitespace-nowrap"
+              className="brutal-btn-sm brutal-btn-white px-4 py-2.5 text-xs font-extrabold rounded-full whitespace-nowrap"
             >
               ล้างค่า
             </button>

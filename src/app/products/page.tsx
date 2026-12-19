@@ -38,7 +38,6 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
 
   const supabase = await createClient();
 
-  // สร้าง Query สินค้าพร้อมเงื่อนไขค้นหา/กรอง/เรียงลำดับ
   let productsQuery = supabase
     .from("products_tb")
     .select(
@@ -76,7 +75,6 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
     productsQuery = productsQuery.order("createdAt", { ascending: false });
   }
 
-  // ดึงข้อมูลสินค้า หมวดหมู่ และจุดนัดรับพร้อมกัน
   const [
     { data: productsData, error: productsError },
     { data: categoriesData },
@@ -103,27 +101,27 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   const isFiltered = Boolean(rawQuery || selectedCategory || selectedLocation);
 
   return (
-    <div className="max-w-7xl mx-auto">
-      <div className="mb-7 p-6 sm:p-8 rounded-4xl glass-card-iridescent relative overflow-hidden">
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <span className="glass-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-violet-700 mb-3">
-              ✦ Marketplace
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-bold text-slate-900">
-              สินค้าทั้งหมด
-            </h1>
-            <p className="text-slate-700 mt-2 font-medium text-base sm:text-lg">
-              เลือกซื้อสินค้ามือสองราคาประหยัดจากเพื่อนๆ ในมหาวิทยาลัย
-            </p>
-          </div>
-          <span className="glass-btn-soft text-sm font-semibold text-violet-700 px-5 py-2.5 rounded-full w-fit">
-            พบ {products.length.toLocaleString("th-TH")} รายการ
+    <div className="space-y-6">
+      {/* แบนเนอร์สีน้ำเงินสดสไตล์ CAMPUS MARKET */}
+      <section className="brutal-card-blue rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="space-y-2">
+          <span className="inline-block brutal-pill-yellow rounded-full px-3.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider">
+            CAMPUS MARKET
           </span>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            สินค้าทั้งหมด
+          </h1>
+          <p className="text-white/90 text-sm sm:text-base">
+            เลือกซื้อสินค้ามือสองราคาประหยัดจากเพื่อนๆ ในมหาวิทยาลัย
+          </p>
         </div>
-      </div>
 
-      {/* แถบค้นหาและตัวกรองสินค้า */}
+        <span className="brutal-pill rounded-full px-5 py-2 text-xs sm:text-sm font-extrabold text-[#0f172a] w-fit shrink-0">
+          พบ {products.length} รายการ
+        </span>
+      </section>
+
+      {/* แถบค้นหาและตัวกรองสินค้าสีเหลืองสด */}
       <ProductFilters
         key={`${rawQuery}|${selectedCategory}|${selectedLocation}|${selectedSort}`}
         categories={categories}
@@ -134,20 +132,21 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         initialSort={selectedSort}
       />
 
+      {/* ตารางการ์ดสินค้า */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {products.length > 0 ? (
           products.map((product) => {
             const categoryRel = extractRelation(
               product.categories_tb as unknown as
-              | { categoryName?: string }
-              | { categoryName?: string }[]
-              | null
+                | { categoryName?: string }
+                | { categoryName?: string }[]
+                | null
             );
             const locationRel = extractRelation(
               product.pickup_locations_tb as unknown as
-              | { locationName?: string }
-              | { locationName?: string }[]
-              | null
+                | { locationName?: string }
+                | { locationName?: string }[]
+                | null
             );
 
             return (
@@ -165,22 +164,22 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             );
           })
         ) : (
-          <div className="col-span-full py-16 text-center glass-panel rounded-4xl space-y-3 px-6">
-            <p className="text-lg font-semibold text-slate-800">
+          <div className="col-span-full py-16 text-center brutal-card rounded-3xl space-y-2.5 px-6">
+            <p className="text-lg font-extrabold text-[#0f172a]">
               {isFiltered
                 ? "ไม่พบสินค้าที่ตรงกับเงื่อนไขการค้นหา"
-                : "ไม่พบรายการสินค้าที่พร้อมขาย"}
+                : "ยังไม่มีรายการสินค้าที่พร้อมขาย"}
             </p>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-[#475569]">
               {isFiltered
                 ? "ลองเปลี่ยนคำค้นหา หรือล้างตัวกรองเพื่อดูสินค้าทั้งหมด"
-                : "เป็นคนแรกที่ลงขายสินค้ามือสองได้เลย!"}
+                : "เริ่มต้นลงขายสินค้ามือสองชิ้นแรกได้เลย"}
             </p>
             {isFiltered && (
               <div className="pt-2">
                 <Link
                   href="/products"
-                  className="glass-btn-primary inline-flex items-center px-6 py-2.5 text-sm font-semibold rounded-full"
+                  className="brutal-btn brutal-btn-yellow inline-flex items-center px-6 py-2.5 text-sm font-extrabold rounded-full"
                 >
                   ดูสินค้าทั้งหมด
                 </Link>

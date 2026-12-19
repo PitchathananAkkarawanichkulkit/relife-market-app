@@ -144,7 +144,7 @@ export default function EditProductPage(props: {
 
   if (isLoading) {
     return (
-      <div className="max-w-2xl mx-auto glass-panel rounded-4xl text-center py-12 text-slate-600">
+      <div className="max-w-2xl mx-auto brutal-card rounded-3xl text-center py-12 text-sm font-semibold text-[#475569]">
         กำลังโหลดข้อมูล...
       </div>
     );
@@ -152,11 +152,11 @@ export default function EditProductPage(props: {
 
   if (errorMessage) {
     return (
-      <div className="max-w-xl mx-auto glass-panel p-8 rounded-4xl text-center space-y-4">
-        <p className="text-rose-600 font-semibold">{errorMessage}</p>
+      <div className="max-w-xl mx-auto brutal-card-danger p-8 rounded-3xl text-center space-y-4">
+        <p className="text-sm font-extrabold">{errorMessage}</p>
         <Link
           href="/my-listings"
-          className="glass-btn-primary inline-block px-6 py-2.5 rounded-full text-sm font-semibold"
+          className="brutal-btn brutal-btn-yellow inline-block px-6 py-2.5 rounded-full text-sm font-extrabold"
         >
           กลับไปหน้าประกาศของฉัน
         </Link>
@@ -165,139 +165,146 @@ export default function EditProductPage(props: {
   }
 
   return (
-    <div className="max-w-2xl mx-auto glass-panel p-6 md:p-10 rounded-[2.25rem]">
-      <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-6">
-        แก้ไขประกาศสินค้า
-      </h1>
+    <div className="max-w-2xl mx-auto space-y-6">
+      <div>
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a]">
+          แก้ไขประกาศสินค้า
+        </h1>
+        <p className="text-xs sm:text-sm text-[#475569] mt-1">
+          ปรับปรุงรายละเอียด ราคา หรือสถานะการขายสินค้าของคุณ
+        </p>
+      </div>
 
-      <form onSubmit={handleUpdate} className="space-y-5">
-        <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">
-            ชื่อสินค้า
-          </label>
-          <input
-            type="text"
-            required
-            value={formData.title}
-            onChange={(e) =>
-              setFormData({ ...formData, title: e.target.value })
-            }
-            className="glass-input w-full px-5 py-3 rounded-full text-sm"
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">
-            รายละเอียดสินค้า
-          </label>
-          <textarea
-            required
-            value={formData.description}
-            onChange={(e) =>
-              setFormData({ ...formData, description: e.target.value })
-            }
-            rows={5}
-            className="glass-input w-full px-5 py-3.5 rounded-3xl text-sm resize-none"
-          />
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="brutal-panel p-6 sm:p-8 rounded-3xl">
+        <form onSubmit={handleUpdate} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">
-              ราคา (บาท)
+            <label className="block text-xs font-extrabold text-[#0f172a] mb-1.5">
+              ชื่อสินค้า
             </label>
             <input
-              type="number"
+              type="text"
               required
-              min="0"
-              value={formData.price}
+              value={formData.title}
               onChange={(e) =>
-                setFormData({ ...formData, price: e.target.value })
+                setFormData({ ...formData, title: e.target.value })
               }
-              className="glass-input w-full px-5 py-3 rounded-full text-sm"
+              className="brutal-input w-full px-4 py-2.5 rounded-full text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">
-              สถานะสินค้า
+            <label className="block text-xs font-extrabold text-[#0f172a] mb-1.5">
+              รายละเอียดสินค้า
             </label>
-            <select
-              value={formData.productStatus}
-              onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  productStatus:
-                    e.target.value === "Sold" ? "Sold" : "Available",
-                })
-              }
-              className="glass-input w-full px-5 py-3 rounded-full text-sm"
-            >
-              <option value="Available">พร้อมขาย</option>
-              <option value="Sold">ขายแล้ว</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">
-              หมวดหมู่
-            </label>
-            <select
+            <textarea
               required
-              value={formData.categoryId}
+              value={formData.description}
               onChange={(e) =>
-                setFormData({ ...formData, categoryId: e.target.value })
+                setFormData({ ...formData, description: e.target.value })
               }
-              className="glass-input w-full px-5 py-3 rounded-full text-sm"
-            >
-              <option value="">-- เลือกหมวดหมู่ --</option>
-              {categories.map((cat) => (
-                <option key={cat.categoryId} value={String(cat.categoryId)}>
-                  {cat.categoryName}
-                </option>
-              ))}
-            </select>
+              rows={5}
+              className="brutal-input w-full px-4 py-3 rounded-2xl text-sm resize-none"
+            />
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">
-              จุดนัดรับ (ภายในมหาวิทยาลัย)
-            </label>
-            <select
-              required
-              value={formData.locationId}
-              onChange={(e) =>
-                setFormData({ ...formData, locationId: e.target.value })
-              }
-              className="glass-input w-full px-5 py-3 rounded-full text-sm"
-            >
-              <option value="">-- เลือกจุดนัดรับ --</option>
-              {locations.map((loc) => (
-                <option key={loc.locationId} value={String(loc.locationId)}>
-                  {loc.locationName}
-                  {loc.description ? ` — ${loc.description}` : ""}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-extrabold text-[#0f172a] mb-1.5">
+                ราคา (บาท)
+              </label>
+              <input
+                type="number"
+                required
+                min="0"
+                value={formData.price}
+                onChange={(e) =>
+                  setFormData({ ...formData, price: e.target.value })
+                }
+                className="brutal-input w-full px-4 py-2.5 rounded-full text-sm"
+              />
+            </div>
 
-        <div className="flex gap-3 pt-4">
-          <button
-            type="submit"
-            disabled={isUpdating}
-            className="glass-btn-primary flex-1 py-3.5 px-5 rounded-full font-semibold disabled:opacity-50"
-          >
-            {isUpdating ? "กำลังบันทึก..." : "บันทึกการแก้ไข"}
-          </button>
-          <Link
-            href="/my-listings"
-            className="glass-btn-soft flex-1 text-center py-3.5 px-5 rounded-full font-semibold text-slate-700"
-          >
-            ยกเลิก
-          </Link>
-        </div>
-      </form>
+            <div>
+              <label className="block text-xs font-extrabold text-[#0f172a] mb-1.5">
+                สถานะสินค้า
+              </label>
+              <select
+                value={formData.productStatus}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    productStatus:
+                      e.target.value === "Sold" ? "Sold" : "Available",
+                  })
+                }
+                className="brutal-input w-full px-4 py-2.5 rounded-full text-sm"
+              >
+                <option value="Available">พร้อมขาย</option>
+                <option value="Sold">ขายแล้ว</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-extrabold text-[#0f172a] mb-1.5">
+                หมวดหมู่
+              </label>
+              <select
+                required
+                value={formData.categoryId}
+                onChange={(e) =>
+                  setFormData({ ...formData, categoryId: e.target.value })
+                }
+                className="brutal-input w-full px-4 py-2.5 rounded-full text-sm"
+              >
+                <option value="">เลือกหมวดหมู่</option>
+                {categories.map((cat) => (
+                  <option key={cat.categoryId} value={String(cat.categoryId)}>
+                    {cat.categoryName}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-extrabold text-[#0f172a] mb-1.5">
+                จุดนัดรับภายในมหาวิทยาลัย
+              </label>
+              <select
+                required
+                value={formData.locationId}
+                onChange={(e) =>
+                  setFormData({ ...formData, locationId: e.target.value })
+                }
+                className="brutal-input w-full px-4 py-2.5 rounded-full text-sm"
+              >
+                <option value="">เลือกจุดนัดรับ</option>
+                {locations.map((loc) => (
+                  <option key={loc.locationId} value={String(loc.locationId)}>
+                    {loc.locationName}
+                    {loc.description ? ` — ${loc.description}` : ""}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="flex gap-3 pt-3">
+            <button
+              type="submit"
+              disabled={isUpdating}
+              className="brutal-btn brutal-btn-blue flex-1 py-3 px-4 rounded-full text-sm font-extrabold"
+            >
+              {isUpdating ? "กำลังบันทึก..." : "บันทึกการแก้ไข"}
+            </button>
+            <Link
+              href="/my-listings"
+              className="brutal-btn brutal-btn-white flex-1 text-center py-3 px-4 rounded-full text-sm font-extrabold"
+            >
+              ยกเลิก
+            </Link>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }

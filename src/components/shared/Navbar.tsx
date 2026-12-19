@@ -38,52 +38,39 @@ export default async function Navbar() {
 
   return (
     <header className="sticky top-3 z-50 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto glass-panel rounded-full px-4 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
-        <Link
-          href="/"
-          className="flex items-center gap-2.5 group shrink-0"
-        >
-          <span className="w-9 h-9 rounded-full glass-btn-primary flex items-center justify-center text-sm font-bold shadow-md">
+      <div className="max-w-6xl mx-auto brutal-card rounded-full px-4 sm:px-6 min-h-15 py-2 flex flex-wrap items-center justify-between gap-3">
+        {/* โลโก้วงกลมเหลือง RL + ชื่อแบรนด์ Gradient */}
+        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+          <span className="w-8 h-8 rounded-full bg-[#FFB800] border-2 border-[#0f172a] text-[#0f172a] text-xs font-extrabold flex items-center justify-center tracking-tight transition-transform group-hover:-rotate-6">
             RL
           </span>
-          <span className="text-xl sm:text-2xl font-bold tracking-tight bg-linear-to-r from-violet-700 via-indigo-600 to-teal-600 bg-clip-text text-transparent group-hover:opacity-85 transition-opacity">
+          <span className="text-lg sm:text-xl font-extrabold tracking-tight text-brand-gradient">
             ReLife Market
           </span>
         </Link>
 
-        <nav className="flex flex-wrap items-center gap-2 sm:gap-3 text-sm font-medium">
+        {/* แถบเมนูสไตล์ Pop-Campus Brutalist */}
+        <nav className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs sm:text-sm font-bold">
           <Link
             href="/products"
-            className="glass-pill px-4 py-2 rounded-full text-slate-700 hover:text-violet-700 hover:bg-white/80 transition-all"
+            className="brutal-btn-sm brutal-btn-white px-3.5 py-1.5 rounded-full text-[#0057E7]"
           >
             ค้นหาสินค้า
           </Link>
 
           <Link
             href="/products/create"
-            className="glass-btn-primary px-4 sm:px-5 py-2 rounded-full font-semibold flex items-center gap-1.5"
+            className="brutal-btn-sm brutal-btn-yellow px-4 py-1.5 rounded-full inline-flex items-center gap-1"
           >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2.5}
-                d="M12 4v16m8-8H4"
-              />
-            </svg>
-            ลงขายสินค้า
+            <span>+</span>
+            <span>ลงขายสินค้า</span>
           </Link>
 
           {user ? (
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 sm:ml-1 sm:pl-3 sm:border-l border-white/70">
+            <>
               <Link
                 href="/my-listings"
-                className="px-3.5 py-2 rounded-full text-slate-700 hover:text-violet-700 hover:bg-white/65 transition-all"
+                className="px-2.5 py-1.5 rounded-full text-[#334155] hover:text-[#0f172a] transition-colors font-semibold"
               >
                 ประกาศของฉัน
               </Link>
@@ -93,22 +80,22 @@ export default async function Navbar() {
               {isAdmin && (
                 <Link
                   href="/dashboard"
-                  className="glass-btn-secondary px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold"
+                  className="brutal-btn-sm brutal-btn-blue px-3 py-1 rounded-full text-xs"
                 >
-                  🛡️ แอดมิน
+                  แอดมิน
                 </Link>
               )}
 
               <Link
                 href="/profile"
-                className="glass-btn-soft flex items-center gap-2 px-3.5 py-1.5 rounded-full text-slate-800 font-medium"
+                className="brutal-btn-sm brutal-btn-white flex items-center gap-2 pl-1.5 pr-3.5 py-1 rounded-full text-[#0f172a]"
               >
-                <span className="w-6 h-6 rounded-full bg-linear-to-br from-violet-500 to-teal-400 text-white text-xs flex items-center justify-center font-bold">
+                <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[#6366f1] to-[#38bdf8] text-white text-xs flex items-center justify-center font-bold border border-[#0f172a]">
                   {(user.user_metadata?.full_name || "U")
                     .charAt(0)
                     .toUpperCase()}
                 </span>
-                <span className="max-w-28 truncate">
+                <span className="max-w-24 truncate text-xs sm:text-sm font-bold">
                   {user.user_metadata?.full_name || "บัญชีของฉัน"}
                 </span>
               </Link>
@@ -116,23 +103,23 @@ export default async function Navbar() {
               <form action={logout}>
                 <button
                   type="submit"
-                  className="text-slate-500 hover:text-rose-600 transition-colors text-xs sm:text-sm font-medium px-3 py-1.5 rounded-full hover:bg-rose-50/80"
+                  className="px-2 py-1.5 text-xs sm:text-sm font-semibold text-[#475569] hover:text-[#dc2626] transition-colors cursor-pointer"
                 >
                   ออกจากระบบ
                 </button>
               </form>
-            </div>
+            </>
           ) : (
-            <div className="flex items-center gap-2 sm:ml-1 sm:pl-3 sm:border-l border-white/70">
+            <div className="flex items-center gap-2">
               <Link
                 href="/login"
-                className="glass-btn-soft px-4 py-2 rounded-full text-slate-700 font-medium"
+                className="brutal-btn-sm brutal-btn-white px-4 py-1.5 rounded-full"
               >
                 เข้าสู่ระบบ
               </Link>
               <Link
                 href="/register"
-                className="glass-btn-secondary px-4 sm:px-5 py-2 rounded-full font-semibold"
+                className="brutal-btn-sm brutal-btn-blue px-4 py-1.5 rounded-full"
               >
                 สมัครสมาชิก
               </Link>

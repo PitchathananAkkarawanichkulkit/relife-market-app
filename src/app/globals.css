@@ -1,234 +1,218 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ece9f2;
-  --foreground: #18181b;
-  --glass-surface: rgba(255, 255, 255, 0.48);
-  --glass-surface-strong: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.72);
-  --glass-primary-from: rgba(145, 108, 255, 0.92);
-  --glass-primary-to: rgba(108, 92, 246, 0.88);
-  --glass-secondary-from: rgba(84, 206, 206, 0.86);
-  --glass-secondary-to: rgba(56, 189, 208, 0.82);
+  --brutal-ink: #0f172a;
+  --brutal-muted: #475569;
+  --brutal-subtle: #64748b;
+  --brutal-blue: #0057e7;
+  --brutal-blue-dark: #0047bf;
+  --brutal-yellow: #ffb800;
+  --brutal-yellow-dark: #f0ab00;
+  --brutal-surface: #ffffff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: #f5f7fb;
+  --color-foreground: var(--brutal-ink);
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: #f4f6fb;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.13) 1px, transparent 1px),
+    linear-gradient(120deg, #f8f3e4 0%, #f5f7fb 46%, #dce9ff 100%);
+  background-size: 26px 26px, 26px 26px, 100% 100%;
+  background-attachment: fixed;
+  color: var(--brutal-ink);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* ==========================================================================
-   Liquid Glass UI Kit — Ambient Canvas & Refractive Surfaces
+   Neo-Brutalist Pop-Campus Design System (ReLife Market)
    ========================================================================== */
 
-.liquid-canvas {
-  background:
-    radial-gradient(60% 50% at 12% 8%, rgba(255, 214, 198, 0.65) 0%, rgba(255, 214, 198, 0) 70%),
-    radial-gradient(55% 48% at 88% 12%, rgba(165, 236, 238, 0.65) 0%, rgba(165, 236, 238, 0) 70%),
-    radial-gradient(50% 45% at 78% 72%, rgba(186, 168, 255, 0.55) 0%, rgba(186, 168, 255, 0) 70%),
-    radial-gradient(48% 44% at 18% 82%, rgba(160, 218, 245, 0.5) 0%, rgba(160, 218, 245, 0) 70%),
-    linear-gradient(145deg, #f3eff7 0%, #e7e5f0 48%, #e2eaf3 100%);
-  background-attachment: fixed;
+.text-brand-gradient {
+  background: linear-gradient(90deg, #6d28d9 0%, #2563eb 52%, #0d9488 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* แผ่นกระจกหลัก (Main Frosted Liquid Glass Panel) */
-.glass-panel {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.62) 0%,
-    rgba(255, 255, 255, 0.34) 100%
-  );
-  backdrop-filter: blur(26px) saturate(180%);
-  -webkit-backdrop-filter: blur(26px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.74);
-  box-shadow:
-    0 20px 48px -18px rgba(74, 63, 128, 0.18),
-    0 6px 18px -6px rgba(15, 23, 42, 0.08),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
-    inset 0 -1px 1px rgba(148, 163, 184, 0.16);
+/* กรอบใหญ่หลัก (เช่น Hero Panel หน้าแรก) */
+.brutal-panel {
+  background-color: #ffffff;
+  border: 2px solid var(--brutal-ink);
+  box-shadow: 6px 6px 0 var(--brutal-ink);
 }
 
-/* การ์ดกระจกทั่วไป */
-.glass-card {
-  background: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.68) 0%,
-    rgba(255, 255, 255, 0.38) 100%
-  );
-  backdrop-filter: blur(22px) saturate(175%);
-  -webkit-backdrop-filter: blur(22px) saturate(175%);
-  border: 1px solid rgba(255, 255, 255, 0.76);
-  box-shadow:
-    0 16px 36px -14px rgba(82, 71, 140, 0.16),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
-    inset 0 -1px 2px rgba(148, 163, 184, 0.14);
+/* การ์ดขาวขอบดำเงาชัด */
+.brutal-card {
+  background-color: #ffffff;
+  border: 2px solid var(--brutal-ink);
+  box-shadow: 4px 4px 0 var(--brutal-ink);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
-/* การ์ดกระจกไล่สีรุ้ง Peach -> Lavender -> Sky (อ้างอิงการ์ด Modern Glass UI Design) */
-.glass-card-iridescent {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 198, 178, 0.72) 0%,
-    rgba(216, 178, 255, 0.62) 48%,
-    rgba(138, 198, 255, 0.72) 100%
-  );
-  backdrop-filter: blur(26px) saturate(190%);
-  -webkit-backdrop-filter: blur(26px) saturate(190%);
-  border: 1.5px solid rgba(255, 255, 255, 0.8);
-  box-shadow:
-    0 22px 44px -14px rgba(139, 92, 246, 0.28),
-    0 10px 24px -10px rgba(56, 189, 248, 0.24),
-    inset 0 2px 2px rgba(255, 255, 255, 0.85),
-    inset 0 -1px 2px rgba(124, 58, 237, 0.15);
+.brutal-card-lg {
+  background-color: #ffffff;
+  border: 2px solid var(--brutal-ink);
+  box-shadow: 5px 5px 0 var(--brutal-ink);
 }
 
-/* การ์ดกระจกโทน Aqua -> Lavender (อ้างอิง Search Card มุมขวาบนของรูป) */
-.glass-card-aqua {
-  background: linear-gradient(
-    135deg,
-    rgba(165, 233, 235, 0.62) 0%,
-    rgba(202, 224, 250, 0.56) 52%,
-    rgba(196, 181, 253, 0.58) 100%
-  );
-  backdrop-filter: blur(24px) saturate(185%);
-  -webkit-backdrop-filter: blur(24px) saturate(185%);
-  border: 1.5px solid rgba(255, 255, 255, 0.8);
-  box-shadow:
-    0 18px 40px -14px rgba(56, 189, 248, 0.25),
-    0 8px 20px -10px rgba(139, 92, 246, 0.2),
-    inset 0 2px 2px rgba(255, 255, 255, 0.88),
-    inset 0 -1px 2px rgba(20, 184, 166, 0.15);
+.brutal-card-hover:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 6px 6px 0 var(--brutal-ink);
 }
 
-/* ปุ่มหลักสีม่วง Liquid Glass (Primary Button) */
-.glass-btn-primary {
-  background: linear-gradient(
-    135deg,
-    rgba(155, 118, 255, 0.94) 0%,
-    rgba(116, 86, 250, 0.92) 55%,
-    rgba(99, 102, 241, 0.94) 100%
-  );
+/* การ์ดสีน้ำเงินสด (#0057E7) */
+.brutal-card-blue {
+  background-color: var(--brutal-blue);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.58);
-  box-shadow:
-    0 14px 28px -8px rgba(124, 58, 237, 0.52),
-    0 4px 12px -4px rgba(99, 102, 241, 0.35),
-    inset 0 2px 3px rgba(255, 255, 255, 0.55),
-    inset 0 -2px 4px rgba(76, 29, 149, 0.25);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  border: 2px solid var(--brutal-ink);
+  box-shadow: 5px 5px 0 var(--brutal-ink);
 }
 
-.glass-btn-primary:hover:not(:disabled) {
-  transform: translateY(-2px);
-  filter: brightness(1.05);
-  box-shadow:
-    0 18px 34px -8px rgba(124, 58, 237, 0.62),
-    0 6px 16px -4px rgba(99, 102, 241, 0.42),
-    inset 0 2px 4px rgba(255, 255, 255, 0.65),
-    inset 0 -2px 4px rgba(76, 29, 149, 0.25);
+/* การ์ดสีเหลืองสด (#FFB800) */
+.brutal-card-yellow {
+  background-color: var(--brutal-yellow);
+  color: var(--brutal-ink);
+  border: 2px solid var(--brutal-ink);
+  box-shadow: 5px 5px 0 var(--brutal-ink);
 }
 
-.glass-btn-primary:active:not(:disabled) {
-  transform: translateY(0);
+/* กล่องแจ้งเตือนโทนแดง/ชมพูแบบ Brutalist */
+.brutal-card-danger {
+  background-color: #fff1f2;
+  color: #9f1239;
+  border: 2px solid var(--brutal-ink);
+  box-shadow: 4px 4px 0 var(--brutal-ink);
 }
 
-/* ปุ่มรองสีฟ้าอมเขียว Liquid Glass (Secondary Button) */
-.glass-btn-secondary {
-  background: linear-gradient(
-    135deg,
-    rgba(104, 212, 210, 0.9) 0%,
-    rgba(64, 194, 206, 0.88) 55%,
-    rgba(45, 186, 198, 0.92) 100%
-  );
+/* ปุ่มและ Pill แบบมีขอบดำ + เงาแข็ง */
+.brutal-btn {
+  border: 2px solid var(--brutal-ink);
+  box-shadow: 3px 3px 0 var(--brutal-ink);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  cursor: pointer;
+}
+
+.brutal-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--brutal-ink);
+}
+
+.brutal-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--brutal-ink);
+}
+
+.brutal-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.brutal-btn-sm {
+  border: 2px solid var(--brutal-ink);
+  box-shadow: 2px 2px 0 var(--brutal-ink);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  cursor: pointer;
+}
+
+.brutal-btn-sm:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--brutal-ink);
+}
+
+.brutal-btn-sm:active:not(:disabled) {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 0 0 0 var(--brutal-ink);
+}
+
+.brutal-btn-sm:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.brutal-btn-yellow {
+  background-color: var(--brutal-yellow);
+  color: var(--brutal-ink);
+}
+
+.brutal-btn-yellow:hover:not(:disabled) {
+  background-color: #ffc629;
+}
+
+.brutal-btn-blue {
+  background-color: var(--brutal-blue);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.62);
-  box-shadow:
-    0 14px 28px -8px rgba(20, 184, 166, 0.45),
-    0 4px 12px -4px rgba(6, 182, 212, 0.32),
-    inset 0 2px 3px rgba(255, 255, 255, 0.58),
-    inset 0 -2px 4px rgba(15, 118, 110, 0.22);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
 }
 
-.glass-btn-secondary:hover:not(:disabled) {
-  transform: translateY(-2px);
-  filter: brightness(1.04);
-  box-shadow:
-    0 18px 34px -8px rgba(20, 184, 166, 0.56),
-    0 6px 16px -4px rgba(6, 182, 212, 0.38),
-    inset 0 2px 4px rgba(255, 255, 255, 0.68),
-    inset 0 -2px 4px rgba(15, 118, 110, 0.22);
+.brutal-btn-blue:hover:not(:disabled) {
+  background-color: #004fd4;
 }
 
-/* ปุ่มขาวขุ่น Frosted Pill (อ้างอิงปุ่ม Upgrade plan / Tabs) */
-.glass-btn-soft {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(244, 245, 252, 0.82) 100%
-  );
-  color: #1e293b;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow:
-    0 8px 20px -8px rgba(71, 85, 105, 0.22),
-    inset 0 1px 1px rgba(255, 255, 255, 1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+.brutal-btn-white {
+  background-color: #ffffff;
+  color: var(--brutal-ink);
 }
 
-.glass-btn-soft:hover:not(:disabled) {
-  transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow:
-    0 12px 24px -8px rgba(99, 102, 241, 0.28),
-    inset 0 1px 1px rgba(255, 255, 255, 1);
+.brutal-btn-white:hover:not(:disabled) {
+  background-color: #f8fafc;
 }
 
-/* ช่องกรอกข้อมูลกระจกขุ่น */
-.glass-input {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.88);
-  color: #0f172a;
-  box-shadow:
-    0 4px 14px -6px rgba(71, 85, 105, 0.16),
-    inset 0 1px 2px rgba(148, 163, 184, 0.12);
-  transition: all 0.2s ease;
+.brutal-btn-red {
+  background-color: #ef4444;
+  color: #ffffff;
 }
 
-.glass-input:focus {
-  background: rgba(255, 255, 255, 0.95);
-  border-color: rgba(139, 92, 246, 0.55);
-  box-shadow:
-    0 0 0 4px rgba(139, 92, 246, 0.16),
-    0 8px 20px -8px rgba(124, 58, 237, 0.22);
+.brutal-btn-red:hover:not(:disabled) {
+  background-color: #dc2626;
+}
+
+/* ป้าย Pill ขอบดำ */
+.brutal-pill {
+  background-color: #ffffff;
+  color: var(--brutal-ink);
+  border: 2px solid var(--brutal-ink);
+  box-shadow: 2px 2px 0 var(--brutal-ink);
+}
+
+.brutal-pill-yellow {
+  background-color: var(--brutal-yellow);
+  color: var(--brutal-ink);
+  border: 2px solid var(--brutal-ink);
+  box-shadow: 2px 2px 0 var(--brutal-ink);
+}
+
+.brutal-pill-blue {
+  background-color: var(--brutal-blue);
+  color: #ffffff;
+  border: 2px solid var(--brutal-ink);
+  box-shadow: 2px 2px 0 var(--brutal-ink);
+}
+
+/* ช่องกรอกข้อมูล / Select ขอบดำเงาแข็ง */
+.brutal-input {
+  background-color: #ffffff;
+  color: var(--brutal-ink);
+  border: 2px solid var(--brutal-ink);
+  box-shadow: 2.5px 2.5px 0 var(--brutal-ink);
+  transition: box-shadow 0.14s ease, transform 0.14s ease, background-color 0.14s ease;
+}
+
+.brutal-input::placeholder {
+  color: #64748b;
+}
+
+.brutal-input:focus {
   outline: none;
+  box-shadow: 3.5px 3.5px 0 var(--brutal-blue);
 }
 
-/* ป้าย Pill กระจกใส */
-.glass-pill {
-  background: rgba(255, 255, 255, 0.56);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  box-shadow:
-    0 6px 16px -8px rgba(71, 85, 105, 0.18),
-    inset 0 1px 1px rgba(255, 255, 255, 0.9);
-}
-
-/* แถบ Segmented Tabs กระจก (อ้างอิง Toast | Tabs) */
-.glass-tabs {
-  background: rgba(255, 255, 255, 0.36);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  box-shadow:
-    0 10px 26px -12px rgba(71, 85, 105, 0.2),
-    inset 0 1px 1px rgba(255, 255, 255, 0.85);
+/* สถานะพร้อมขายสีมิ้นต์ตามรูปอ้างอิง */
+.status-available-pill {
+  background-color: #d8f5ec;
+  color: #0d9488;
 }

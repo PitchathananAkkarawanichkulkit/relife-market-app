@@ -105,21 +105,28 @@ export default async function ChatInboxPage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
-          ข้อความของคุณ
-        </h1>
-        <span className="glass-pill inline-flex items-center gap-2 text-xs font-semibold text-teal-800 px-3.5 py-1.5 rounded-full">
-          <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
-          อัปเดตสด (Live)
+    <div className="max-w-4xl mx-auto space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a]">
+            ข้อความ
+          </h1>
+          <p className="text-xs sm:text-sm text-[#475569] mt-1">
+            แชทสดพูดคุยและนัดรับสินค้ากับเพื่อนๆ ในมหาวิทยาลัย
+          </p>
+        </div>
+        <span className="brutal-pill inline-flex items-center gap-2 text-xs font-extrabold text-[#0d9488] px-4 py-1.5 rounded-full">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#22c55e] animate-pulse"></span>
+          Live Chat
         </span>
       </div>
 
-      <div className="glass-panel rounded-4xl overflow-hidden">
+      <div className="brutal-card-lg rounded-3xl overflow-hidden">
         {!user ? (
-          <div className="p-12 text-center text-slate-600">
-            <p className="text-lg font-semibold">กรุณาเข้าสู่ระบบ</p>
+          <div className="p-12 text-center text-[#475569]">
+            <p className="text-base font-extrabold text-[#0f172a]">
+              กรุณาเข้าสู่ระบบ
+            </p>
             <p className="text-sm mt-1">เพื่อดูข้อความสนทนาของคุณ</p>
           </div>
         ) : (

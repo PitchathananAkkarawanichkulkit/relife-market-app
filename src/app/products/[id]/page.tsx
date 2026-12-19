@@ -77,104 +77,95 @@ export default async function ProductDetailPage(props: {
   const isSold = product.productStatus === "Sold";
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
+    <div className="max-w-5xl mx-auto space-y-5">
       <Link
         href="/products"
-        className="glass-pill inline-flex items-center text-sm font-medium text-slate-700 hover:text-violet-700 transition-colors gap-1.5 px-4 py-2 rounded-full"
+        className="brutal-btn-sm brutal-btn-white inline-flex items-center text-sm font-bold gap-1.5 px-4 py-2 rounded-full"
       >
-        <svg
-          className="w-4 h-4"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M10 19l-7-7m0 0l7-7m-7 7h18"
-          />
-        </svg>
+        <span aria-hidden="true">&larr;</span>
         กลับไปหน้าสินค้าทั้งหมด
       </Link>
 
-      <div className="glass-panel rounded-[2.25rem] overflow-hidden">
-        <div className="grid grid-cols-1 md:grid-cols-2">
+      <div className="brutal-panel rounded-3xl p-5 sm:p-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {/* ส่วนรูปภาพสินค้า */}
-          <div className="bg-white/30 flex items-center justify-center p-6 sm:p-10 border-b md:border-b-0 md:border-r border-white/60 relative group">
+          <div className="rounded-3xl bg-[#f8fafc] border-2 border-[#0f172a] flex items-center justify-center p-4 relative overflow-hidden">
             <Image
               src={product.imageUrl || FALLBACK_PRODUCT_IMAGE}
               alt={product.productTitle}
               width={600}
               height={500}
               priority
-              className={`rounded-3xl max-h-125 w-full object-cover border border-white/80 shadow-[0_18px_40px_-14px_rgba(79,70,229,0.28)] group-hover:scale-[1.02] transition-transform duration-500 ease-out ${
-                isSold ? "opacity-75 grayscale-25" : ""
+              className={`rounded-2xl max-h-120 w-full object-cover ${
+                isSold ? "opacity-70 grayscale-25" : ""
               }`}
             />
             {isSold && (
-              <span className="absolute top-8 left-8 bg-slate-900/90 text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-md">
+              <span className="absolute top-6 left-6 bg-[#0f172a] text-white border-2 border-white text-xs font-extrabold px-4 py-1.5 rounded-full">
                 ขายแล้ว
               </span>
             )}
           </div>
 
           {/* ส่วนรายละเอียดสินค้า */}
-          <div className="p-6 sm:p-10 flex flex-col">
-            <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
-              <div className="flex items-center gap-2">
-                <span className="glass-pill text-violet-700 text-xs font-semibold px-3.5 py-1.5 rounded-full">
-                  🏷️ {categoryName}
+          <div className="flex flex-col">
+            <div className="flex flex-wrap justify-between items-center gap-2 mb-4 text-xs">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="brutal-pill text-[#0057E7] font-extrabold px-3 py-1 rounded-full">
+                  {categoryName}
                 </span>
                 <span
-                  className={`text-xs font-semibold px-3.5 py-1.5 rounded-full border border-white/70 ${
+                  className={`font-extrabold px-3 py-1 rounded-full inline-flex items-center gap-1.5 ${
                     isSold
-                      ? "bg-slate-200/70 text-slate-700"
-                      : "bg-teal-400/20 text-teal-800"
+                      ? "bg-[#e2e8f0] text-[#475569]"
+                      : "status-available-pill"
                   }`}
                 >
-                  {isSold ? "ขายแล้ว" : "● พร้อมขาย"}
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      isSold ? "bg-[#64748b]" : "bg-[#0d9488]"
+                    }`}
+                  ></span>
+                  {isSold ? "ขายแล้ว" : "พร้อมขาย"}
                 </span>
               </div>
-              <span className="text-slate-500 text-xs sm:text-sm">
-                ลงขายเมื่อ {formattedDate}
-              </span>
+              <span className="text-[#64748b] font-medium">{formattedDate}</span>
             </div>
 
-            <h1 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-3 leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] mb-2 leading-snug">
               {product.productTitle}
             </h1>
-            <p className="text-4xl lg:text-5xl font-extrabold bg-linear-to-r from-violet-700 via-indigo-600 to-teal-500 bg-clip-text text-transparent mb-7 tracking-tight">
+            <p className="text-3xl font-extrabold text-brand-gradient mb-6 tracking-tight">
               {product.price === 0
                 ? "ส่งต่อฟรี"
                 : `฿${product.price.toLocaleString("th-TH")}`}
             </p>
 
-            <div className="space-y-5 mb-8 grow">
-              <div className="glass-card rounded-3xl p-5">
-                <h3 className="text-xs font-semibold text-slate-500 mb-2 tracking-wider uppercase">
+            <div className="space-y-4 mb-7 grow">
+              <div className="bg-[#f8fafc] border-2 border-[#0f172a] rounded-2xl p-4">
+                <h3 className="text-xs font-extrabold text-[#475569] mb-1.5 uppercase tracking-wider">
                   รายละเอียดสินค้า
                 </h3>
-                <p className="text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-wrap">
+                <p className="text-[#0f172a] text-sm sm:text-base leading-relaxed whitespace-pre-wrap">
                   {product.productDescription || "ไม่มีรายละเอียดเพิ่มเติม"}
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <div className="glass-pill rounded-2xl p-4">
-                  <h3 className="text-xs font-semibold text-slate-500 mb-1 uppercase">
+                <div className="bg-[#fffbeb] border-2 border-[#0f172a] rounded-2xl p-3.5">
+                  <h3 className="text-[11px] font-extrabold text-[#475569] mb-1 uppercase">
                     จุดนัดรับ
                   </h3>
-                  <p className="text-slate-800 text-sm flex items-center gap-1.5 font-semibold">
-                    <span>📍</span> {locationName}
+                  <p className="text-[#0f172a] text-sm font-extrabold">
+                    {locationName}
                   </p>
                 </div>
-                <div className="glass-pill rounded-2xl p-4">
-                  <h3 className="text-xs font-semibold text-slate-500 mb-1 uppercase">
+                <div className="bg-[#eff6ff] border-2 border-[#0f172a] rounded-2xl p-3.5">
+                  <h3 className="text-[11px] font-extrabold text-[#475569] mb-1 uppercase">
                     ผู้ขาย
                   </h3>
-                  <p className="text-slate-800 text-sm flex items-center gap-1.5 font-semibold">
-                    <span>👤</span> {sellerName}
+                  <p className="text-[#0f172a] text-sm font-extrabold">
+                    {sellerName}
                   </p>
                 </div>
               </div>
@@ -183,22 +174,22 @@ export default async function ProductDetailPage(props: {
             {isOwner ? (
               <Link
                 href={`/products/edit/${product.productId}`}
-                className="glass-btn-secondary w-full text-center py-4 px-5 rounded-full font-bold"
+                className="brutal-btn brutal-btn-yellow w-full text-center py-3.5 px-4 rounded-full text-sm font-extrabold"
               >
                 แก้ไขประกาศสินค้าของคุณ
               </Link>
             ) : isSold ? (
-              <div className="glass-pill w-full text-slate-500 text-center py-4 px-5 rounded-full font-bold cursor-not-allowed">
+              <div className="bg-[#e2e8f0] border-2 border-[#0f172a] text-[#475569] text-center py-3.5 px-4 rounded-full text-sm font-extrabold cursor-not-allowed">
                 สินค้านี้ถูกขายไปแล้ว
               </div>
             ) : (
               <>
                 <Link
                   href={`/chat/${product.productId}`}
-                  className="glass-btn-primary w-full text-center py-4 px-5 rounded-full font-bold flex items-center justify-center gap-2 group"
+                  className="brutal-btn brutal-btn-blue w-full text-center py-3.5 px-4 rounded-full text-sm sm:text-base font-extrabold flex items-center justify-center gap-2"
                 >
                   <svg
-                    className="w-5 h-5 group-hover:scale-110 transition-transform"
+                    className="w-5 h-5"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -206,7 +197,7 @@ export default async function ProductDetailPage(props: {
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      strokeWidth={2.3}
+                      strokeWidth={2.2}
                       d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
                     />
                   </svg>

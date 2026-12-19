@@ -16,10 +16,7 @@ export default async function AdminUsersPage() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">
-        จัดการบัญชีผู้ใช้งาน
-      </h1>
+    <div className="space-y-4">
       <UsersTable initialUsers={(users || []) as User[]} />
     </div>
   );

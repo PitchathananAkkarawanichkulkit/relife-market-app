@@ -1,31 +1,27 @@
 export default function LoadingProductDetail() {
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
-      <div className="h-9 glass-pill rounded-full w-44 animate-pulse"></div>
+    <div className="max-w-5xl mx-auto space-y-5">
+      <div className="h-9 bg-white border-2 border-[#0f172a] rounded-full w-48 animate-pulse"></div>
 
-      <div className="glass-panel rounded-[2.25rem] overflow-hidden">
-        <div className="grid grid-cols-1 md:grid-cols-2">
-          <div className="bg-white/30 flex items-center justify-center p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/60 min-h-100 md:min-h-125">
-            <div className="w-full h-full bg-white/55 rounded-3xl animate-pulse min-h-75"></div>
+      <div className="brutal-panel rounded-3xl p-6 sm:p-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <div className="rounded-3xl border-2 border-[#0f172a] bg-[#f8fafc] p-6 min-h-96">
+            <div className="w-full h-full bg-[#e2e8f0] rounded-2xl animate-pulse min-h-72"></div>
           </div>
 
-          <div className="p-8 md:p-12 flex flex-col gap-5">
-            <div className="flex justify-between items-center">
-              <div className="h-7 bg-white/60 rounded-full w-28 animate-pulse"></div>
-              <div className="h-5 bg-white/50 rounded-full w-32 animate-pulse"></div>
+          <div className="flex flex-col gap-4">
+            <div className="flex justify-between">
+              <div className="h-6 bg-[#e2e8f0] rounded-full w-28 animate-pulse"></div>
+              <div className="h-4 bg-[#e2e8f0] rounded-full w-24 animate-pulse"></div>
             </div>
-
-            <div className="h-10 bg-white/65 rounded-full w-full animate-pulse"></div>
-            <div className="h-10 bg-white/55 rounded-full w-4/5 animate-pulse"></div>
-            <div className="h-12 bg-violet-200/60 rounded-full w-1/3 animate-pulse mt-2"></div>
-
-            <div className="glass-card rounded-3xl p-5 space-y-3 mt-4 grow">
-              <div className="h-4 bg-white/60 rounded-full w-24 animate-pulse"></div>
-              <div className="h-4 bg-white/55 rounded-full w-full animate-pulse"></div>
-              <div className="h-4 bg-white/55 rounded-full w-5/6 animate-pulse"></div>
+            <div className="h-8 bg-[#e2e8f0] rounded-xl w-5/6 animate-pulse"></div>
+            <div className="h-9 bg-[#dbeafe] rounded-xl w-1/3 animate-pulse"></div>
+            <div className="bg-[#f8fafc] border-2 border-[#0f172a] rounded-2xl p-4 space-y-2.5 grow">
+              <div className="h-4 bg-[#e2e8f0] rounded w-full animate-pulse"></div>
+              <div className="h-4 bg-[#e2e8f0] rounded w-full animate-pulse"></div>
+              <div className="h-4 bg-[#e2e8f0] rounded w-2/3 animate-pulse"></div>
             </div>
-
-            <div className="h-14 bg-violet-300/60 rounded-full w-full animate-pulse mt-auto"></div>
+            <div className="h-12 bg-[#dbeafe] border-2 border-[#0f172a] rounded-full w-full animate-pulse mt-auto"></div>
           </div>
         </div>
       </div>

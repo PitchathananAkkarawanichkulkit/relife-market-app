@@ -1,23 +1,23 @@
 export default function LoadingProducts() {
   return (
-    <div className="max-w-7xl mx-auto">
-      <div className="mb-8 p-8 rounded-4xl glass-panel">
-        <div className="h-9 bg-white/60 rounded-full w-48 mb-3 animate-pulse"></div>
-        <div className="h-5 bg-white/50 rounded-full w-72 animate-pulse"></div>
-      </div>
+    <div className="space-y-6">
+      <div className="brutal-card-blue rounded-3xl p-8 h-36 animate-pulse"></div>
+      <div className="brutal-card-yellow rounded-3xl p-5 h-32 animate-pulse"></div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {[...Array(8)].map((_, i) => (
           <div
             key={i}
-            className="glass-card rounded-4xl overflow-hidden h-80 flex flex-col p-3"
+            className="brutal-card rounded-3xl overflow-hidden flex flex-col p-3.5"
           >
-            <div className="h-48 w-full bg-white/55 rounded-3xl animate-pulse"></div>
-            <div className="p-3 flex flex-col grow gap-3">
-              <div className="h-5 bg-white/60 rounded-full w-full animate-pulse"></div>
-              <div className="h-5 bg-white/50 rounded-full w-2/3 animate-pulse"></div>
-              <div className="mt-auto h-7 bg-white/65 rounded-full w-1/3 animate-pulse"></div>
-              <div className="h-6 bg-white/50 rounded-full w-1/2 animate-pulse"></div>
+            <div className="aspect-square w-full bg-[#e2e8f0] rounded-2xl animate-pulse"></div>
+            <div className="px-1 pt-4 pb-1 flex flex-col grow gap-3">
+              <div className="h-4 bg-[#e2e8f0] rounded-full w-4/5 animate-pulse"></div>
+              <div className="flex justify-between items-center mt-2">
+                <div className="h-6 bg-[#dbeafe] rounded-full w-1/3 animate-pulse"></div>
+                <div className="w-8 h-8 bg-[#e2e8f0] rounded-full animate-pulse"></div>
+              </div>
+              <div className="h-6 bg-[#f1f5f9] rounded-full w-2/5 animate-pulse"></div>
             </div>
           </div>
         ))}

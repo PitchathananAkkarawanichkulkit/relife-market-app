@@ -121,42 +121,44 @@ export default function MyListingsPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto">
-      <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
+    <div className="max-w-5xl mx-auto space-y-6">
+      <div className="flex flex-wrap justify-between items-center gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a]">
             ประกาศสินค้าของฉัน
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-xs sm:text-sm text-[#475569] mt-1">
             จัดการรายการสินค้า อัปเดตสถานะการขาย หรือแก้ไขรายละเอียด
           </p>
         </div>
+
         <Link
           href="/products/create"
-          className="glass-btn-primary px-5 py-2.5 rounded-full text-sm font-semibold"
+          className="brutal-btn brutal-btn-yellow px-5 py-2.5 rounded-full text-sm font-extrabold inline-flex items-center gap-1"
         >
-          + ลงขายเพิ่ม
+          <span>+</span>
+          <span>ลงขายเพิ่ม</span>
         </Link>
       </div>
 
-      <div className="glass-panel rounded-4xl overflow-hidden">
+      <div className="brutal-card-lg rounded-3xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-white/45 border-b border-white/60 text-sm text-slate-600">
-                <th className="px-6 py-4 font-semibold">ชื่อสินค้า</th>
-                <th className="px-6 py-4 font-semibold">ราคา</th>
-                <th className="px-6 py-4 font-semibold">สถานะ</th>
-                <th className="px-6 py-4 font-semibold">วันที่ลงขาย</th>
-                <th className="px-6 py-4 font-semibold text-right">การจัดการ</th>
+              <tr className="border-b border-[#e2e8f0] text-xs text-[#475569]">
+                <th className="px-6 py-4 font-bold">ชื่อสินค้า</th>
+                <th className="px-6 py-4 font-bold">ราคา</th>
+                <th className="px-6 py-4 font-bold">สถานะ</th>
+                <th className="px-6 py-4 font-bold">วันที่ลงขาย</th>
+                <th className="px-6 py-4 font-bold text-right">การจัดการ</th>
               </tr>
             </thead>
-            <tbody className="text-sm text-slate-700 divide-y divide-white/50">
+            <tbody className="text-sm text-[#0f172a] divide-y divide-[#f1f5f9]">
               {isLoading ? (
                 <tr>
                   <td
                     colSpan={5}
-                    className="px-6 py-12 text-center text-slate-500"
+                    className="px-6 py-12 text-center text-[#64748b] font-medium"
                   >
                     กำลังโหลดข้อมูลประกาศ...
                   </td>
@@ -165,49 +167,60 @@ export default function MyListingsPage() {
                 listings.map((item) => (
                   <tr
                     key={item.id}
-                    className="hover:bg-white/45 transition-colors"
+                    className="hover:bg-[#f8fafc] transition-colors"
                   >
-                    <td className="px-6 py-4 font-semibold text-slate-900">
+                    <td className="px-6 py-4 font-extrabold text-[#0f172a]">
                       {item.title}
                     </td>
-                    <td className="px-6 py-4 font-bold text-violet-700">
-                      ฿{item.price.toLocaleString()}
+                    <td className="px-6 py-4 font-extrabold">
+                      <span className="text-brand-gradient">
+                        ฿{item.price.toLocaleString()}
+                      </span>
                     </td>
                     <td className="px-6 py-4">
                       <span
-                        className={`px-3 py-1 rounded-full text-xs font-semibold border border-white/70 ${
+                        className={`px-3 py-1 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 ${
                           item.status === "Available"
-                            ? "bg-teal-400/20 text-teal-800"
-                            : "bg-slate-200/70 text-slate-600"
+                            ? "status-available-pill"
+                            : "bg-[#e2e8f0] text-[#475569]"
                         }`}
                       >
-                        {item.status === "Available" ? "● พร้อมขาย" : "ขายแล้ว"}
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${
+                            item.status === "Available"
+                              ? "bg-[#0d9488]"
+                              : "bg-[#64748b]"
+                          }`}
+                        ></span>
+                        {item.status === "Available" ? "พร้อมขาย" : "ขายแล้ว"}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-slate-500">
+                    <td className="px-6 py-4 text-[#64748b] text-xs font-medium">
                       {item.createdAt}
                     </td>
-                    <td className="px-6 py-4 text-right space-x-2 whitespace-nowrap">
-                      {item.status === "Available" && (
-                        <button
-                          onClick={() => handleMarkAsSold(item.id)}
-                          className="glass-btn-soft px-3 py-1.5 rounded-full text-xs font-semibold text-teal-700"
+                    <td className="px-6 py-4 text-right whitespace-nowrap">
+                      <div className="inline-flex items-center gap-2 text-xs">
+                        {item.status === "Available" && (
+                          <button
+                            onClick={() => handleMarkAsSold(item.id)}
+                            className="brutal-btn-sm brutal-btn-white px-3.5 py-1 rounded-full font-extrabold text-[#0f172a]"
+                          >
+                            ขายแล้ว
+                          </button>
+                        )}
+                        <Link
+                          href={`/products/edit/${item.id}`}
+                          className="brutal-btn-sm brutal-btn-white inline-block px-3.5 py-1 rounded-full font-extrabold text-[#0f172a]"
                         >
-                          ขายแล้ว
+                          แก้ไข
+                        </Link>
+                        <button
+                          onClick={() => handleDelete(item.id)}
+                          className="brutal-btn-sm brutal-btn-white px-3.5 py-1 rounded-full font-extrabold text-[#0f172a] hover:text-[#dc2626]"
+                        >
+                          ลบ
                         </button>
-                      )}
-                      <Link
-                        href={`/products/edit/${item.id}`}
-                        className="glass-btn-soft inline-block px-3 py-1.5 rounded-full text-xs font-semibold text-violet-700"
-                      >
-                        แก้ไข
-                      </Link>
-                      <button
-                        onClick={() => handleDelete(item.id)}
-                        className="glass-btn-soft px-3 py-1.5 rounded-full text-xs font-semibold text-rose-600"
-                      >
-                        ลบ
-                      </button>
+                      </div>
                     </td>
                   </tr>
                 ))
@@ -215,7 +228,7 @@ export default function MyListingsPage() {
                 <tr>
                   <td
                     colSpan={5}
-                    className="px-6 py-12 text-center text-slate-500"
+                    className="px-6 py-12 text-center text-[#64748b] font-medium"
                   >
                     คุณยังไม่มีประกาศสินค้า
                   </td>

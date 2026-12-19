@@ -16,55 +16,66 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (
-    <Link href={`/products/${product.id}`} className="block h-full">
-      <article className="glass-card rounded-4xl overflow-hidden hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-14px_rgba(124,58,237,0.28)] transition-all duration-300 group cursor-pointer h-full flex flex-col p-3">
-        {/* รูปภาพสินค้าในกรอบกระจกโค้งมน */}
-        <div className="relative h-52 w-full overflow-hidden rounded-3xl bg-white/60 border border-white/70">
+    <Link href={`/products/${product.id}`} className="block h-full group">
+      <article className="brutal-card brutal-card-hover rounded-3xl overflow-hidden h-full flex flex-col p-3.5">
+        {/* รูปภาพสินค้า + ป้ายหมวดหมู่ขอบดำ */}
+        <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-[#f1f5f9] border border-[#e2e8f0]">
           <Image
             src={product.image}
             alt={product.title}
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+            className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
           />
-          <div className="absolute inset-0 bg-linear-to-t from-slate-900/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-
-          {/* ป้ายหมวดหมู่ลอยบนรูป */}
           <span
-            className="absolute top-3 left-3 glass-pill px-3 py-1 rounded-full text-[11px] font-semibold text-slate-800 max-w-[85%] truncate"
+            className="absolute top-2.5 left-2.5 brutal-pill text-[#0057E7] text-[11px] font-extrabold px-3 py-1 rounded-full max-w-[88%] truncate inline-flex items-center gap-1"
             title={product.category}
           >
-            🏷️ {product.category}
+            <span className="w-2 h-2 rounded-full bg-[#FFB800] border border-[#0f172a] shrink-0"></span>
+            <span className="truncate">{product.category}</span>
           </span>
         </div>
 
         {/* ข้อมูลสินค้า */}
-        <div className="px-3 pt-4 pb-2 flex flex-col grow">
+        <div className="px-1 pt-4 pb-1 flex flex-col grow">
           <h3
-            className="font-bold text-slate-900 line-clamp-2 mb-2 group-hover:text-violet-700 transition-colors text-base sm:text-lg leading-snug"
+            className="font-extrabold text-[#0f172a] line-clamp-2 group-hover:text-[#0057E7] transition-colors text-base leading-snug mb-3"
             title={product.title}
           >
             {product.title}
           </h3>
 
-          <div className="mt-auto pt-3 space-y-3">
-            <div className="flex items-baseline justify-between gap-2">
-              <p className="text-2xl font-extrabold bg-linear-to-r from-violet-700 via-indigo-600 to-teal-600 bg-clip-text text-transparent">
-                {product.price === 0
-                  ? "ส่งต่อฟรี"
-                  : `฿${product.price.toLocaleString("th-TH")}`}
-              </p>
-              <span className="w-8 h-8 rounded-full glass-btn-soft flex items-center justify-center text-violet-600 text-sm font-bold group-hover:scale-110 transition-transform">
-                →
-              </span>
-            </div>
+          {/* ราคา + ปุ่มลูกศรวงกลม */}
+          <div className="mt-auto flex items-center justify-between gap-2 mb-3">
+            <p className="text-xl font-extrabold text-brand-gradient tracking-tight">
+              {product.price === 0
+                ? "ส่งต่อฟรี"
+                : `฿${product.price.toLocaleString("th-TH")}`}
+            </p>
+            <span className="w-8 h-8 rounded-full brutal-btn-sm brutal-btn-white flex items-center justify-center text-[#0f172a] group-hover:bg-[#FFB800] transition-colors shrink-0 font-bold">
+              &rarr;
+            </span>
+          </div>
 
-            <div className="flex items-center gap-1.5 text-xs font-medium text-slate-600 glass-pill px-3 py-1.5 rounded-full w-fit max-w-full">
-              <span>📍</span>
-              <span className="truncate" title={product.location}>
-                {product.location}
-              </span>
-            </div>
+          {/* ป้ายจุดนัดรับขอบดำ */}
+          <div>
+            <span
+              className="brutal-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold text-[#0057E7] max-w-full"
+              title={product.location}
+            >
+              <svg
+                className="w-3 h-3 text-[#ec4899] shrink-0"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                  clipRule="evenodd"
+                />
+              </svg>
+              <span className="truncate">{product.location}</span>
+            </span>
           </div>
         </div>
       </article>

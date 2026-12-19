@@ -2,23 +2,25 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[55vh] text-center px-4">
-      <div className="glass-panel rounded-[2.25rem] p-8 sm:p-12 max-w-md w-full flex flex-col items-center">
-        <h2 className="text-6xl font-extrabold bg-linear-to-r from-violet-700 via-indigo-600 to-teal-500 bg-clip-text text-transparent mb-3">
+    <div className="flex flex-col items-center justify-center min-h-[50vh] text-center px-4">
+      <div className="brutal-panel rounded-3xl p-8 max-w-md w-full space-y-4">
+        <div className="w-20 h-20 mx-auto rounded-full bg-[#FFB800] border-2 border-[#0f172a] shadow-[3px_3px_0_#0f172a] text-[#0f172a] flex items-center justify-center text-2xl font-extrabold">
           404
-        </h2>
-        <h3 className="text-2xl font-bold text-slate-900 mb-2">
+        </div>
+        <h2 className="text-xl font-extrabold text-[#0f172a]">
           ไม่พบหน้าที่คุณค้นหา
-        </h3>
-        <p className="text-slate-600 mb-8 text-sm">
-          ขออภัย สินค้าที่คุณกำลังมองหาอาจถูกขายไปแล้ว หรือลิงก์ที่คุณเข้าถึงไม่ถูกต้อง
+        </h2>
+        <p className="text-[#475569] text-sm">
+          สินค้าที่คุณกำลังมองหาอาจถูกขายไปแล้ว หรือลิงก์ไม่ถูกต้อง
         </p>
-        <Link
-          href="/"
-          className="glass-btn-primary px-7 py-3 rounded-full font-semibold text-sm"
-        >
-          กลับสู่หน้าหลัก
-        </Link>
+        <div className="pt-2">
+          <Link
+            href="/"
+            className="brutal-btn brutal-btn-blue inline-block px-7 py-2.5 rounded-full font-extrabold text-sm"
+          >
+            กลับหน้าหลัก
+          </Link>
+        </div>
       </div>
     </div>
   );

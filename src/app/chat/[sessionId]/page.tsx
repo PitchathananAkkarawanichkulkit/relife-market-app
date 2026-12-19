@@ -338,53 +338,39 @@ export default function ChatRoomPage(props: {
   };
 
   return (
-    <div className="max-w-4xl mx-auto h-[80vh] flex flex-col glass-panel rounded-[2.25rem] overflow-hidden">
+    <div className="max-w-4xl mx-auto h-[78vh] flex flex-col brutal-panel rounded-3xl overflow-hidden">
       {/* Chat Header */}
-      <div className="bg-white/45 backdrop-blur-md border-b border-white/65 p-4 sm:px-6 flex justify-between items-center gap-3 z-10">
+      <div className="bg-[#0057E7] text-white border-b-2 border-[#0f172a] px-4 py-3.5 sm:px-6 flex justify-between items-center gap-3 z-10">
         <div className="flex items-center gap-3 min-w-0">
           <Link
             href="/chat"
-            className="w-9 h-9 rounded-full glass-btn-soft text-slate-600 hover:text-violet-700 flex items-center justify-center shrink-0"
+            className="w-9 h-9 rounded-full brutal-btn-sm brutal-btn-white text-[#0f172a] flex items-center justify-center shrink-0 font-extrabold"
             title="กลับไปกล่องข้อความ"
           >
-            <svg
-              className="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M15 19l-7-7 7-7"
-              />
-            </svg>
+            &larr;
           </Link>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h2 className="font-bold text-slate-900 truncate">
+              <h2 className="font-extrabold text-white text-sm sm:text-base truncate">
                 {otherUserName}
               </h2>
               <span
-                className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-white/70 shrink-0 ${
+                className={`inline-flex items-center gap-1.5 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border-2 border-[#0f172a] shrink-0 ${
                   isConnected
-                    ? "bg-teal-400/20 text-teal-800"
-                    : "bg-amber-400/20 text-amber-800"
+                    ? "bg-[#FFB800] text-[#0f172a]"
+                    : "bg-white text-[#475569]"
                 }`}
               >
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
-                    isConnected
-                      ? "bg-teal-500 animate-pulse"
-                      : "bg-amber-500"
+                    isConnected ? "bg-[#0f172a] animate-pulse" : "bg-[#64748b]"
                   }`}
                 ></span>
-                {isConnected ? "Live" : "กำลังเชื่อมต่อ..."}
+                {isConnected ? "Live" : "เชื่อมต่อ..."}
               </span>
             </div>
-            <p className="text-xs text-violet-700 font-semibold truncate max-w-sm">
-              สินค้า: {productTitle}
+            <p className="text-xs text-white/90 font-semibold truncate max-w-sm">
+              {productTitle}
             </p>
           </div>
         </div>
@@ -394,10 +380,10 @@ export default function ChatRoomPage(props: {
       </div>
 
       {/* Chat Messages Area */}
-      <div className="grow p-4 sm:p-6 overflow-y-auto bg-white/15 space-y-4">
+      <div className="grow p-4 sm:p-6 overflow-y-auto bg-[#f8fafc] space-y-3.5">
         {messages.length === 0 ? (
           <div className="h-full flex items-center justify-center">
-            <span className="glass-pill px-5 py-2.5 rounded-full text-sm text-slate-600">
+            <span className="brutal-pill px-4 py-2 rounded-full text-xs font-bold text-[#475569]">
               เริ่มต้นส่งข้อความเพื่อพูดคุยกับคู่สนทนาได้เลย
             </span>
           </div>
@@ -410,17 +396,17 @@ export default function ChatRoomPage(props: {
                 className={`flex flex-col ${isMe ? "items-end" : "items-start"}`}
               >
                 <div
-                  className={`max-w-[75%] px-4 py-2.5 rounded-3xl wrap-break-word ${
+                  className={`max-w-[75%] px-4 py-2.5 rounded-2xl border-2 border-[#0f172a] wrap-break-word ${
                     isMe
-                      ? "glass-btn-primary rounded-tr-md"
-                      : "glass-card text-slate-800 rounded-tl-md"
+                      ? "bg-[#0057E7] text-white shadow-[3px_3px_0_#0f172a] rounded-tr-sm"
+                      : "bg-white text-[#0f172a] shadow-[3px_3px_0_#0f172a] rounded-tl-sm"
                   }`}
                 >
-                  <p className="text-sm whitespace-pre-wrap">
+                  <p className="text-sm whitespace-pre-wrap leading-relaxed">
                     {msg.messageText}
                   </p>
                 </div>
-                <span className="text-[10px] text-slate-500 mt-1 mx-2">
+                <span className="text-[10px] font-semibold text-[#64748b] mt-1.5 mx-1.5">
                   {new Date(msg.createdAt).toLocaleTimeString("th-TH", {
                     hour: "2-digit",
                     minute: "2-digit",
@@ -434,11 +420,11 @@ export default function ChatRoomPage(props: {
         {/* แสดงสถานะเมื่ออีกฝั่งกำลังพิมพ์ */}
         {typingUserName && (
           <div className="flex items-start">
-            <div className="glass-card text-slate-700 px-4 py-2.5 rounded-3xl rounded-tl-md inline-flex items-center gap-2 text-xs font-semibold">
+            <div className="bg-[#fffbeb] border-2 border-[#0f172a] shadow-[2px_2px_0_#0f172a] text-[#0f172a] px-4 py-2 rounded-2xl rounded-tl-sm inline-flex items-center gap-2 text-xs font-extrabold">
               <span className="inline-flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-violet-500 animate-bounce [animation-delay:-0.3s]"></span>
-                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-bounce [animation-delay:-0.15s]"></span>
-                <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-bounce"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0057E7] animate-bounce [animation-delay:-0.3s]"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FFB800] animate-bounce [animation-delay:-0.15s]"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0f172a] animate-bounce"></span>
               </span>
               <span>{typingUserName} กำลังพิมพ์...</span>
             </div>
@@ -449,7 +435,7 @@ export default function ChatRoomPage(props: {
       </div>
 
       {/* Chat Input Area */}
-      <div className="bg-white/45 backdrop-blur-md p-4 border-t border-white/65">
+      <div className="bg-white p-3.5 sm:p-4 border-t-2 border-[#0f172a]">
         <form onSubmit={handleSendMessage} className="flex gap-2.5">
           <input
             type="text"
@@ -458,27 +444,15 @@ export default function ChatRoomPage(props: {
             onBlur={() => {
               if (isLocallyTypingRef.current) sendTypingSignal(false);
             }}
-            placeholder="พิมพ์ข้อความที่นี่..."
-            className="glass-input grow px-5 py-3 rounded-full text-sm"
+            placeholder="พิมพ์ข้อความ..."
+            className="brutal-input grow px-4 py-2.5 rounded-full text-sm"
           />
           <button
             type="submit"
             disabled={!inputText.trim() || isSending}
-            className="glass-btn-primary p-2.5 rounded-full w-12 h-12 flex items-center justify-center disabled:opacity-50 shrink-0"
+            className="brutal-btn-sm brutal-btn-yellow px-6 rounded-full flex items-center justify-center shrink-0 text-sm font-extrabold"
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              className="w-5 h-5 ml-0.5"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2.2}
-                d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
-              />
-            </svg>
+            ส่ง
           </button>
         </form>
       </div>
